@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>圣诞夜 · Merry Christmas</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    background: linear-gradient(180deg, #0a1230 0%, #1a2350 45%, #3a2a5a 72%, #c46a3a 92%, #e89a5a 100%);
+    color: #fff;
+    position: relative;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ---------- 雪花画布 ---------- */
+  #snow {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  /* ---------- 场景层（视差用） ---------- */
+  .stage {
+    position: fixed; inset: 0;
+    overflow: hidden;
+  }
+  .back-layer { position: absolute; inset: 0; will-change: transform; }
+  .front-layer { position: absolute; inset: 0; will-change: transform; }
+
+  /* ---------- 星空 ---------- */
+  .stars { position: absolute; inset: 0; }
+  .star {
+    position: absolute; width: 3px; height: 3px; border-radius: 50%;
+    background: #fff; opacity: .85;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+  @keyframes twinkle { 0%,100%{opacity:.25} 50%{opacity:1} }
+
+  /* 月亮 */
+  .moon {
+    position: absolute; top: 8%; right: 12%;
+    width: 90px; height: 90px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff8e1, #ffe9a8 60%, #f5d77a);
+    box-shadow: 0 0 40px 10px rgba(255, 233, 168, .55), 0 0 90px 30px rgba(255, 233, 168, .2);
+    cursor: pointer;
+    transition: transform .2s;
+    z-index: 5;
+  }
+  .moon:hover { transform: scale(1.08); }
+  .moon::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background:
+      radial-gradient(circle at 65% 30%, rgba(180,150,80,.25) 0 8px, transparent 9px),
+      radial-gradient(circle at 40% 60%, rgba(180,150,80,.2) 0 6px, transparent 7px),
+      radial-gradient(circle at 70% 72%, rgba(180,150,80,.2) 0 5px, transparent 6px);
+  }
+
+  /* ---------- 远山剪影 ---------- */
+  .mountains {
+    position: absolute; bottom: 22%; left: 0; right: 0; height: 160px;
+    background:
+      linear-gradient(135deg, transparent 49.5%, #141a3a 50%) 0 0 / 240px 160px,
+      linear-gradient(225deg, transparent 49.5%, #1c2348 50%) 120px 0 / 240px 160px;
+    opacity: .8;
+    z-index: 1;
+  }
+
+  /* ---------- 地面（雪地） ---------- */
+  .ground {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 26%;
+    background: linear-gradient(180deg, #f4f7ff 0%, #dde6ff 100%);
+    border-radius: 50% 50% 0 0 / 80px 80px 0 0;
+    box-shadow: 0 -10px 30px rgba(180, 200, 255, .3);
+    z-index: 4;
+  }
+  .ground::before {
+    content: ""; position: absolute; top: -14px; left: 0; right: 0; height: 28px;
+    background:
+      radial-gradient(circle at 10% 100%, #f4f7ff 0 16px, transparent 17px),
+      radial-gradient(circle at 30% 100%, #f4f7ff 0 20px, transparent 21px),
+      radial-gradient(circle at 55% 100%, #f4f7ff 0 14px, transparent 15px),
+      radial-gradient(circle at 78% 100%, #f4f7ff 0 22px, transparent 23px);
+  }
+
+  /* ---------- 圣诞树 ---------- */
+  .tree-wrap {
+    position: absolute; bottom: 22%; left: 16%;
+    width: 200px; height: 300px;
+    z-index: 5;
+    cursor: pointer;
+  }
+  .tree { position: relative; width: 100%; height: 100%; transition: filter .3s; }
+  .tree.glowing { filter: drop-shadow(0 0 25px rgba(255,210,90,.9)); }
+  .t-star {
+    position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+    width: 34px; height: 34px; background: #ffd24a;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    filter: drop-shadow(0 0 8px #ffd24a);
+    animation: starSpin 4s linear infinite;
+  }
+  @keyframes starSpin { 0%{transform:translateX(-50%) rotate(0)} 100%{transform:translateX(-50%) rotate(360deg)} }
+  .t-layer {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(180deg, #2f8f4f, #1d6e38);
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  }
+  .t-layer.l1 { top: 30px; width: 110px; height: 90px; }
+  .t-layer.l2 { top: 90px; width: 160px; height: 110px; }
+  .t-layer.l3 { top: 170px; width: 210px; height: 130px; }
+  .trunk {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 26px; height: 30px; background: #6b3f1d; border-radius: 4px;
+  }
+  /* 彩球 */
+  .ornament {
+    position: absolute; width: 16px; height: 16px; border-radius: 50%;
+    box-shadow: inset -2px -2px 4px rgba(0,0,0,.3), 0 0 6px currentColor;
+    cursor: pointer;
+    transition: transform .15s;
+  }
+  .ornament:hover { transform: scale(1.3); }
+  .ornament.pop { animation: ballPop .4s ease; }
+  @keyframes ballPop { 0%{transform:scale(1)} 50%{transform:scale(1.7)} 100%{transform:scale(1)} }
+
+  /* ---------- 小屋 ---------- */
+  .house {
+    position: absolute; bottom: 22%; right: 14%;
+    width: 170px; height: 150px;
+    z-index: 5;
+  }
+  .h-roof {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 95px solid transparent;
+    border-right: 95px solid transparent;
+    border-bottom: 60px solid #a33;
+    filter: drop-shadow(0 2px 0 #7a2222);
+  }
+  .h-roof::after { /* 雪顶 */
+    content: ""; position: absolute; top: -8px; left: -95px; width: 190px; height: 14px;
+    background: #fff; border-radius: 50%;
+  }
+  .h-body {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 140px; height: 92px; background: #d9a066;
+    border: 3px solid #8a5a2b; border-radius: 4px;
+  }
+  .h-door {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 34px; height: 56px; background: #5a3318; border-radius: 18px 18px 0 0;
+  }
+  .h-window {
+    position: absolute; top: 18px; width: 30px; height: 30px;
+    background: #3a2a1a; border: 3px solid #8a5a2b; border-radius: 3px;
+    cursor: pointer; transition: background .3s, box-shadow .3s;
+  }
+  .h-window.left { left: 16px; }
+  .h-window.right { right: 16px; }
+  .h-window.on {
+    background: #ffe27a;
+    box-shadow: 0 0 18px 6px rgba(255, 210, 90, .7);
+  }
+  .h-window::before, .h-window::after {
+    content: ""; position: absolute; background: #8a5a2b;
+  }
+  .h-window::before { left: 50%; top: 0; bottom: 0; width: 3px; transform: translateX(-50%); }
+  .h-window::after { top: 50%; left: 0; right: 0; height: 3px; transform: translateY(-50%); }
+  .chimney {
+    position: absolute; top: 6px; right: 26px; width: 22px; height: 50px;
+    background: #7a2222; border-radius: 3px; z-index: -1;
+  }
+  .smoke {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+    width: 14px; height: 14px; border-radius: 50%; background: rgba(220,220,230,.7);
+    opacity: 0;
+  }
+  .chimney.smoking .smoke { animation: smokeRise 2.2s ease-out infinite; }
+  .chimney.smoking .smoke:nth-child(2) { animation-delay: .7s; }
+  .chimney.smoking .smoke:nth-child(3) { animation-delay: 1.4s; }
+  @keyframes smokeRise {
+    0% { transform: translate(-50%, 0) scale(.6); opacity: 0; }
+    20% { opacity: .8; }
+    100% { transform: translate(-50%, -70px) scale(1.8); opacity: 0; }
+  }
+
+  /* ---------- 礼物堆 ---------- */
+  .gifts {
+    position: absolute; bottom: 21%; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: flex-end; gap: 14px;
+    z-index: 5;
+  }
+  .gift {
+    position: relative; cursor: pointer;
+    transition: transform .2s;
+  }
+  .gift:hover { transform: translateY(-6px); }
+  .gift .box {
+    width: 64px; height: 50px; border-radius: 4px;
+    position: relative;
+    box-shadow: inset 0 -6px 0 rgba(0,0,0,.18);
+  }
+  .gift .lid {
+    position: absolute; top: -10px; left: -4px; width: 72px; height: 16px; border-radius: 4px;
+    transition: transform .45s cubic-bezier(.34,1.56,.64,1), opacity .4s;
+  }
+  .gift .ribbon-v {
+    position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 10px; border-radius: 2px;
+  }
+  .gift .bow {
+    position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+    width: 26px; height: 16px;
+  }
+  .gift .bow::before, .gift .bow::after {
+    content: ""; position: absolute; top: 0; width: 14px; height: 14px; border-radius: 50%;
+    background: inherit;
+  }
+  .gift .bow::before { left: 0; transform: rotate(-20deg); }
+  .gift .bow::after { right: 0; transform: rotate(20deg); }
+
+  .gift.open .lid { transform: translateY(-34px) rotate(-12deg); opacity: 0; }
+  .gift.open .box { animation: boxShake .3s ease; }
+  @keyframes boxShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-3px)} 75%{transform:translateX(3px)} }
+
+  /* 不同颜色礼物 */
+  .gift.g1 .box { background: #d94545; } .gift.g1 .lid { background: #b53030; } .gift.g1 .ribbon-v, .gift.g1 .bow { background: #ffd24a; }
+  .gift.g2 .box { background: #2e86de; } .gift.g2 .lid { background: #1e65b0; } .gift.g2 .ribbon-v, .gift.g2 .bow { background: #fff; }
+  .gift.g3 .box { background: #27ae60; } .gift.g3 .lid { background: #1e8449; } .gift.g3 .ribbon-v, .gift.g3 .bow { background: #e74c3c; }
+  .gift.g4 .box { background: #8e44ad; } .gift.g4 .lid { background: #6c3483; } .gift.g4 .ribbon-v, .gift.g4 .bow { background: #f1c40f; }
+  .gift.g5 .box { background: #e67e22; } .gift.g5 .lid { background: #b96515; } .gift.g5 .ribbon-v, .gift.g5 .bow { background: #fff; }
+  .gift.g2 { transform: translateY(-8px); }
+  .gift.g4 { transform: translateY(-6px); }
+
+  /* ---------- 弹出祝福卡 ---------- */
+  .wish-card {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(.5);
+    background: linear-gradient(160deg, #fff8ec, #ffe9c2);
+    color: #7a2222; padding: 28px 36px; border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.35);
+    font-size: 22px; font-weight: 700; text-align: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s, transform .4s cubic-bezier(.34,1.56,.64,1);
+    z-index: 999; max-width: 80vw;
+    border: 3px dashed #e67e22;
+  }
+  .wish-card.show { opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto; }
+  .wish-card .sub { display:block; font-size: 13px; color:#b97a3a; margin-top:10px; font-weight:400;}
+
+  /* ---------- 标题 ---------- */
+  .title {
+    position: fixed; top: 6%; left: 50%; transform: translateX(-50%);
+    font-size: clamp(30px, 6vw, 64px); font-weight: 900; letter-spacing: 3px;
+    background: linear-gradient(90deg, #ff5e62, #ffcc33, #5ee7ff, #ff5e62);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: hueFlow 5s linear infinite;
+    text-shadow: 0 0 30px rgba(255, 200, 100, .4);
+    z-index: 40; white-space: nowrap;
+  }
+  @keyframes hueFlow { 0%{background-position:0% 50%} 100%{background-position:300% 50%} }
+  .subtitle {
+    position: fixed; top: calc(6% + 60px); left: 50%; transform: translateX(-50%);
+    font-size: clamp(13px, 2vw, 18px); color: #ffd9a0; letter-spacing: 8px;
+    z-index: 40; opacity: 0; transition: opacity 1s;
+  }
+  .subtitle.show { opacity: 1; }
+
+  /* 全屏闪光 */
+  .flash {
+    position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none;
+    z-index: 100;
+  }
+  .flash.on { animation: flashAnim .6s ease; }
+  @keyframes flashAnim { 0%{opacity:0} 30%{opacity:.85} 100%{opacity:0} }
+
+  /* ---------- 音乐按钮 ---------- */
+  .music-btn {
+    position: fixed; top: 20px; left: 20px;
+    width: 46px; height: 46px; border-radius: 50%;
+    background: rgba(255,255,255,.15); border: 2px solid rgba(255,255,255,.5);
+    color: #fff; font-size: 20px; cursor: pointer;
+    backdrop-filter: blur(6px);
+    z-index: 50;
+    transition: transform .2s, background .2s;
+  }
+  .music-btn:hover { transform: scale(1.1); background: rgba(255,255,255,.3); }
+  .music-btn.playing { animation: btnPulse 1.2s infinite; }
+  @keyframes btnPulse { 0%,100%{box-shadow:0 0 0 0 rgba(255,210,90,.6)} 50%{box-shadow:0 0 0 12px rgba(255,210,90,0)} }
+
+  /* 提示 */
+  .hint {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    font-size: 13px; color: rgba(255,255,255,.6); letter-spacing: 2px;
+    z-index: 40; transition: opacity .8s;
+  }
+  .hint.hide { opacity: 0; }
+
+  /* ---------- 圣诞老人飞过（彩蛋） ---------- */
+  .santa {
+    position: fixed; top: 18%; left: -200px; font-size: 60px; z-index: 60;
+    pointer-events: none;
+  }
+  .santa.fly { animation: santaFly 6s linear forwards; }
+  @keyframes santaFly {
+    0% { left: -200px; transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-20px) rotate(3deg); }
+    100% { left: 110%; transform: translateY(0) rotate(-3deg); }
+  }
+
+  /* 页面律动（音乐播放时） */
+  body.groove .tree-wrap, body.groove .house {
+    animation: groove 1.2s ease-in-out infinite;
+  }
+  body.groove .gifts {
+    animation: grooveCenter 1.2s ease-in-out infinite;
+  }
+  @keyframes groove { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
+  @keyframes grooveCenter { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-3px)} }
+  body.groove .gifts { animation-delay: .3s; }
+  body.groove .house { animation-delay: .6s; }
+
+  @media (max-width: 600px) {
+    .tree-wrap { left: 6%; width: 150px; height: 240px; bottom: 24%; }
+    .house { right: 6%; width: 130px; height: 120px; bottom: 24%; }
+    .t-layer.l1 { width: 80px; height: 70px; }
+    .t-layer.l2 { width: 120px; height: 90px; top: 75px; }
+    .t-layer.l3 { width: 160px; height: 110px; top: 140px; }
+    .gifts { gap: 8px; }
+    .gift .box { width: 50px; height: 40px; }
+    .gift .lid { width: 58px; }
+    .moon { width: 64px; height: 64px; }
+  }
+</style>
+</head>
+<body>
+  <div class="flash" id="flash"></div>
+  <canvas id="snow"></canvas>
+
+  <div class="title" id="title"></div>
+  <div class="subtitle" id="subtitle">圣 诞 快 乐</div>
+
+  <button class="music-btn" id="musicBtn" title="播放/暂停音乐">🎵</button>
+
+  <div class="stage">
+    <div class="back-layer" id="backLayer">
+      <div class="stars" id="stars"></div>
+      <div class="moon" id="moon" title="点我试试？"></div>
+      <div class="mountains"></div>
+    </div>
+
+    <div class="front-layer" id="frontLayer">
+      <!-- 圣诞树 -->
+      <div class="tree-wrap" id="tree">
+        <div class="tree">
+          <div class="t-star"></div>
+          <div class="t-layer l1"></div>
+          <div class="t-layer l2"></div>
+          <div class="t-layer l3"></div>
+          <div class="trunk"></div>
+          <!-- 彩球由 JS 生成 -->
+        </div>
+      </div>
+
+      <!-- 小屋 -->
+      <div class="house">
+        <div class="chimney" id="chimney">
+          <div class="smoke"></div><div class="smoke"></div><div class="smoke"></div>
+        </div>
+        <div class="h-roof"></div>
+        <div class="h-body">
+          <div class="h-window left" id="winL"></div>
+          <div class="h-window right" id="winR"></div>
+          <div class="h-door"></div>
+        </div>
+      </div>
+
+      <!-- 礼物堆 -->
+      <div class="gifts" id="gifts">
+        <div class="gift g1" data-msg="random"><div class="lid"></div><div class="box"><div class="ribbon-v"></div><div class="bow"></div></div></div>
+        <div class="gift g2" data-msg="random"><div class="lid"></div><div class="box"><div class="ribbon-v"></div><div class="bow"></div></div></div>
+        <div class="gift g3" data-msg="special"><div class="lid"></div><div class="box"><div class="ribbon-v"></div><div class="bow"></div></div></div>
+        <div class="gift g4" data-msg="random"><div class="lid"></div><div class="box"><div class="ribbon-v"></div><div class="bow"></div></div></div>
+        <div class="gift g5" data-msg="random"><div class="lid"></div><div class="box"><div class="ribbon-v"></div><div class="bow"></div></div></div>
+      </div>
+
+      <div class="ground"></div>
+    </div>
+  </div>
+
+  <div class="wish-card" id="wishCard">
+    <span id="wishText"></span>
+    <span class="sub" id="wishSub">— 来自圣诞夜的礼物 —</span>
+  </div>
+
+  <div class="hint" id="hint">点点看 ✨ 树、窗户、礼物、月亮都能玩</div>
+
+  <div class="santa" id="santa">🛷</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* =========================================================
+     1. 星空
+  ========================================================= */
+  const starsBox = document.getElementById('stars');
+  const starCount = window.innerWidth < 600 ? 50 : 90;
+  for (let i = 0; i < starCount; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 60 + '%';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    s.style.width = s.style.height = (Math.random() * 2 + 1) + 'px';
+    starsBox.appendChild(s);
+  }
+
+  /* =========================================================
+     2. 雪花粒子系统
+  ========================================================= */
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  let W, H, flakes = [];
+  const isMobile = window.innerWidth < 600;
+  const FLAKE_COUNT = isMobile ? 70 : 160;
+  const mouse = { x: -9999, y: -9999, active: false };
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function makeFlake(reset) {
+    return {
+      x: Math.random() * W,
+      y: reset ? -10 : Math.random() * H,
+      r: Math.random() * 3 + 1,
+      vy: Math.random() * 1 + 0.6,
+      sway: Math.random() * 2,
+      phase: Math.random() * Math.PI * 2,
+      drift: (Math.random() - 0.5) * 0.4
+    };
+  }
+  for (let i = 0; i < FLAKE_COUNT; i++) flakes.push(makeFlake(false));
+
+  window.addEventListener('mousemove', e => {
+    mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
+  });
+  window.addEventListener('mouseleave', () => { mouse.active = false; });
+  window.addEventListener('touchmove', e => {
+    if (e.touches[0]) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; mouse.active = true; }
+  }, { passive: true });
+
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    for (const f of flakes) {
+      f.phase += 0.02;
+      f.x += Math.sin(f.phase) * 0.6 + f.drift;
+      f.y += f.vy;
+
+      // 鼠标排斥
+      if (mouse.active) {
+        const dx = f.x - mouse.x, dy = f.y - mouse.y;
+        const d2 = dx * dx + dy * dy;
+        const R = 90;
+        if (d2 < R * R) {
+          const d = Math.sqrt(d2) || 1;
+          const force = (1 - d / R) * 2.5;
+          f.x += (dx / d) * force;
+          f.y += (dy / d) * force;
+        }
+      }
+
+      if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
+      if (f.x < -10) f.x = W + 10;
+      if (f.x > W + 10) f.x = -10;
+
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.4 + f.r * 0.2) + ')';
+      ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  // 彩蛋：暴风雪
+  function blizzard() {
+    for (let i = 0; i < 120; i++) flakes.push(makeFlake(false));
+    // 全体加速
+    flakes.forEach(f => f.vy *= 2.2);
+    setTimeout(() => {
+      flakes.splice(FLAKE_COUNT);
+      flakes.forEach(f => f.vy /= 2.2);
+    }, 6000);
+  }
+  window.__blizzard = blizzard;
+
+  /* =========================================================
+     3. Web Audio：音效 + 音乐
+  ========================================================= */
+  let audioCtx = null;
+  function getCtx() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    return audioCtx;
+  }
+  function ding(freq) {
+    try {
+      const c = getCtx();
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.001, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.25, c.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.5);
+      o.connect(g); g.connect(c.destination);
+      o.start(); o.stop(c.currentTime + 0.55);
+    } catch(e) {}
+  }
+  function pop() {
+    try {
+      const c = getCtx();
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(400, c.currentTime);
+      o.frequency.exponentialRampToValueAtTime(900, c.currentTime + 0.12);
+      g.gain.setValueAtTime(0.001, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.2, c.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.2);
+      o.connect(g); g.connect(c.destination);
+      o.start(); o.stop(c.currentTime + 0.22);
+    } catch(e) {}
+  }
+  function click() {
+    try {
+      const c = getCtx();
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'square'; o.frequency.value = 660;
+      g.gain.setValueAtTime(0.001, c.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.08, c.currentTime + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.08);
+      o.connect(g); g.connect(c.destination);
+      o.start(); o.stop(c.currentTime + 0.09);
+    } catch(e) {}
+  }
+
+  // Jingle Bells 旋律
+  const MELODY = [
+    [659,.5],[659,.5],[659,1],[659,.5],[659,.5],[659,1],
+    [659,.5],[784,.5],[523,.5],[587,.5],[659,2],
+    [698,.5],[698,.5],[698,.75],[698,.25],[698,.5],[659,.5],[659,.5],[659,.25],[659,.25],
+    [659,.5],[587,.5],[587,.5],[659,.5],[587,1],[784,1]
+  ];
+  let musicTimer = null, musicPlaying = false;
+  function playMusic() {
+    const c = getCtx();
+    let t = c.currentTime + 0.05;
+    const BPM = 0.42;
+    MELODY.forEach(([freq, beats]) => {
+      const dur = beats * BPM;
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'triangle'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.95);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur);
+      t += dur;
+    });
+    const total = t - c.currentTime;
+    musicTimer = setTimeout(playMusic, total * 1000);
+  }
+  const musicBtn = document.getElementById('musicBtn');
+  musicBtn.addEventListener('click', () => {
+    getCtx(); // 解锁
+    if (musicPlaying) {
+      clearTimeout(musicTimer); musicPlaying = false;
+      musicBtn.classList.remove('playing');
+      document.body.classList.remove('groove');
+      musicBtn.textContent = '🎵';
+    } else {
+      musicPlaying = true; playMusic();
+      musicBtn.classList.add('playing');
+      document.body.classList.add('groove');
+      musicBtn.textContent = '🔊';
+    }
+  });
+
+  /* =========================================================
+     4. 打字标题
+  ========================================================= */
+  const titleEl = document.getElementById('title');
+  const subtitleEl = document.getElementById('subtitle');
+  const flashEl = document.getElementById('flash');
+  const titleText = "Merry Christmas";
+  let ti = 0;
+  function typeTitle() {
+    if (ti <= titleText.length) {
+      titleEl.textContent = titleText.slice(0, ti);
+      ti++;
+      setTimeout(typeTitle, 130);
+    } else {
+      // 打完闪一下
+      flashEl.classList.add('on');
+      setTimeout(() => flashEl.classList.remove('on'), 600);
+      subtitleEl.classList.add('show');
+    }
+  }
+  setTimeout(typeTitle, 400);
+
+  /* =========================================================
+     5. 圣诞树彩球
+  ========================================================= */
+  const tree = document.getElementById('tree');
+  const treeEl = tree.querySelector('.tree');
+  const ballColors = ['#ff5e5e','#ffd24a','#5ec8ff','#ff8ad9','#9aff8a','#fff'];
+  // 彩球坐标（相对 tree-wrap，百分比）
+  const ballPos = [
+    {x:50,y:42},{x:42,y:55},{x:58,y:55},{x:36,y:70},{x:50,y:68},{x:64,y:70},
+    {x:30,y:84},{x:42,y:82},{x:55,y:84},{x:68,y:82},{x:50,y:90},{x:38,y:50}
+  ];
+  ballPos.forEach((p, i) => {
+    const b = document.createElement('div');
+    b.className = 'ornament';
+    b.style.left = p.x + '%'; b.style.top = p.y + '%';
+    b.style.background = ballColors[i % ballColors.length];
+    b.style.color = ballColors[i % ballColors.length];
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      const nc = ballColors[Math.floor(Math.random() * ballColors.length)];
+      b.style.background = nc; b.style.color = nc;
+      b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+      treeEl.classList.remove('glowing'); void treeEl.offsetWidth; treeEl.classList.add('glowing');
+      setTimeout(() => treeEl.classList.remove('glowing'), 600);
+      ding(800 + Math.random() * 600);
+    });
+    treeEl.appendChild(b);
+  });
+  // 点树身也随机亮
+  tree.addEventListener('click', () => {
+    treeEl.classList.remove('glowing'); void treeEl.offsetWidth; treeEl.classList.add('glowing');
+    setTimeout(() => treeEl.classList.remove('glowing'), 600);
+    ding(1046);
+  });
+
+  /* =========================================================
+     6. 小屋窗户开关灯
+  ========================================================= */
+  const winL = document.getElementById('winL');
+  const winR = document.getElementById('winR');
+  const chimney = document.getElementById('chimney');
+  function syncChimney() {
+    if (winL.classList.contains('on') || winR.classList.contains('on')) chimney.classList.add('smoking');
+    else chimney.classList.remove('smoking');
+  }
+  [winL, winR].forEach(w => w.addEventListener('click', () => {
+    w.classList.toggle('on');
+    syncChimney();
+    click();
+  }));
+  // 默认亮一盏
+  setTimeout(() => { winR.classList.add('on'); syncChimney(); }, 1500);
+
+  /* =========================================================
+     7. 礼物盒
+  ========================================================= */
+  const wishes = [
+    "愿你代码零 Bug，圣诞不加班 🎄",
+    "期末全过，绩点 4.0 拿到手软 🎅",
+    "新的一年，offer 堆成山 🎁",
+    "平安喜乐，万事胜意 ✨",
+    "圣诞快乐，愿你被世界温柔以待 ❄️",
+    "祝你头发茂密，bug 退散 💻",
+    "所愿皆所得，所行皆坦途 🌟",
+    "今天也要开心鸭！🦆"
+  ];
+  const SPECIAL_MSG = "节日快乐呀，借景";
+  const wishCard = document.getElementById('wishCard');
+  const wishText = document.getElementById('wishText');
+  const wishSub = document.getElementById('wishSub');
+  let cardTimer = null;
+
+  document.querySelectorAll('.gift').forEach(g => {
+    g.addEventListener('click', () => {
+      g.classList.add('open');
+      pop();
+      const isSpecial = g.dataset.msg === 'special';
+      const msg = isSpecial ? SPECIAL_MSG : wishes[Math.floor(Math.random() * wishes.length)];
+      showWish(msg, isSpecial);
+      setTimeout(() => g.classList.remove('open'), 900);
+    });
+  });
+
+  function showWish(text, special) {
+    wishText.textContent = text;
+    wishSub.textContent = special ? "— 这是专属于你的祝福 —" : "— 来自圣诞夜的礼物 —";
+    wishCard.classList.add('show');
+    clearTimeout(cardTimer);
+    cardTimer = setTimeout(() => wishCard.classList.remove('show'), special ? 4000 : 2600);
+  }
+  // 点击卡片关闭
+  wishCard.addEventListener('click', () => wishCard.classList.remove('show'));
+
+  /* =========================================================
+     8. 月亮彩蛋：连点 3 次 → 圣诞老人飞过
+  ========================================================= */
+  const moon = document.getElementById('moon');
+  const santa = document.getElementById('santa');
+  let moonClicks = 0, moonTimer = null;
+  moon.addEventListener('click', () => {
+    moonClicks++;
+    clearTimeout(moonTimer);
+    moonTimer = setTimeout(() => moonClicks = 0, 1500);
+    if (moonClicks >= 3) {
+      moonClicks = 0;
+      santa.classList.remove('fly'); void santa.offsetWidth; santa.classList.add('fly');
+      ding(1568); setTimeout(() => ding(1319), 150); setTimeout(() => ding(1760), 300);
+    } else {
+      ding(1200 + moonClicks * 200);
+    }
+  });
+
+  // ↑↑↓↓←→←→ 触发暴风雪彩蛋
+  const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight'];
+  let ki = 0;
+  window.addEventListener('keydown', e => {
+    if (e.key === konami[ki]) { ki++; if (ki === konami.length) { ki = 0; blizzard(); flashEl.classList.add('on'); setTimeout(()=>flashEl.classList.remove('on'),600);} }
+    else ki = (e.key === konami[0]) ? 1 : 0;
+  });
+
+  /* =========================================================
+     9. 视差
+  ========================================================= */
+  const backLayer = document.getElementById('backLayer');
+  const frontLayer = document.getElementById('frontLayer');
+  let px = 0, py = 0, tx = 0, ty = 0;
+  window.addEventListener('mousemove', e => {
+    tx = (e.clientX / window.innerWidth - 0.5);
+    ty = (e.clientY / window.innerHeight - 0.5);
+  });
+  function parallaxLoop() {
+    px += (tx - px) * 0.06; py += (ty - py) * 0.06;
+    backLayer.style.transform = `translate(${px * -12}px, ${py * -8}px)`;
+    frontLayer.style.transform = `translate(${px * 18}px, ${py * 10}px)`;
+    requestAnimationFrame(parallaxLoop);
+  }
+  requestAnimationFrame(parallaxLoop);
+
+  /* =========================================================
+     10. 首次交互隐藏提示
+  ========================================================= */
+  const hint = document.getElementById('hint');
+  let hintHidden = false;
+  function hideHint() { if (!hintHidden) { hintHidden = true; hint.classList.add('hide'); } }
+  window.addEventListener('click', hideHint, { once: true });
+  window.addEventListener('touchstart', hideHint, { once: true });
+
+})();
+</script>
+</body>
+</html>

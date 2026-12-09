@@ -1,0 +1,16 @@
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+
+# Agent / auto-generated artifacts
+.trae/
+.screenshots/
+.tmp/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
