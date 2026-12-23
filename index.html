@@ -87,7 +87,7 @@
 
   /* ---------- 圣诞树 ---------- */
   .tree-wrap {
-    position: absolute; bottom: 22%; left: 16%;
+    position: absolute; bottom: 30%; left: 16%;
     width: 200px; height: 300px;
     z-index: 5;
     cursor: pointer;
@@ -95,29 +95,26 @@
   .tree { position: relative; width: 100%; height: 100%; transition: filter .3s; }
   .tree.glowing { filter: drop-shadow(0 0 25px rgba(255,210,90,.9)); }
   .t-star {
-    position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
-    width: 34px; height: 34px; background: #ffd24a;
+    position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
+    width: 30px; height: 30px; background: #d8b873;
     clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-    filter: drop-shadow(0 0 8px #ffd24a);
+    filter: drop-shadow(0 0 8px #d8b873);
     animation: starSpin 4s linear infinite;
   }
   @keyframes starSpin { 0%{transform:translateX(-50%) rotate(0)} 100%{transform:translateX(-50%) rotate(360deg)} }
-  .t-layer {
-    position: absolute; left: 50%; transform: translateX(-50%);
-    background: rgba(244, 247, 255, .05);
-    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
-    filter: drop-shadow(0 0 6px rgba(244, 247, 255, .55));
+  .t-svg {
+    position: absolute; top: 26px; left: 50%; transform: translateX(-50%);
+    width: 190px; height: 252px;
+    filter: drop-shadow(0 0 7px rgba(244,247,255,.45));
   }
-  .t-layer.l1 { top: 30px; width: 110px; height: 90px; }
-  .t-layer.l2 { top: 90px; width: 160px; height: 110px; }
-  .t-layer.l3 { top: 170px; width: 210px; height: 130px; }
   .trunk {
     position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
     width: 26px; height: 30px; background: transparent;
     border: 1.5px solid rgba(244, 247, 255, .5); border-radius: 2px;
   }
-  /* 彩球 */
+  /* 彩球（按要求不再显示，保留 JS 逻辑备用） */
   .ornament {
+    display: none;
     position: absolute; width: 16px; height: 16px; border-radius: 50%;
     box-shadow: inset -2px -2px 4px rgba(0,0,0,.3), 0 0 6px currentColor;
     cursor: pointer;
@@ -129,7 +126,7 @@
 
   /* ---------- 小屋 ---------- */
   .house {
-    position: absolute; bottom: 22%; right: 14%;
+    position: absolute; bottom: 30%; right: 14%;
     width: 170px; height: 150px;
     z-index: 5;
   }
@@ -141,9 +138,8 @@
     border-bottom: 60px solid rgba(244, 247, 255, .5);
     filter: drop-shadow(0 0 8px rgba(244, 247, 255, .45));
   }
-  .h-roof::after { /* 雪顶 */
-    content: ""; position: absolute; top: -8px; left: -95px; width: 190px; height: 14px;
-    background: #fff; border-radius: 50%;
+  .h-roof::after { /* 雪顶（已去除） */
+    display: none;
   }
   .h-body {
     position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
@@ -193,7 +189,7 @@
 
   /* ---------- 礼物堆 ---------- */
   .gifts {
-    position: absolute; bottom: 21%; left: 50%; transform: translateX(-50%);
+    position: absolute; bottom: 11%; left: 50%; transform: translateX(-50%);
     display: flex; align-items: flex-end; gap: 14px;
     z-index: 5;
   }
@@ -325,14 +321,12 @@
   body.groove .house { animation-delay: .6s; }
 
   @media (max-width: 600px) {
-    .tree-wrap { left: 6%; width: 150px; height: 240px; bottom: 24%; }
-    .house { right: 6%; width: 130px; height: 120px; bottom: 24%; }
+    .tree-wrap { left: 6%; width: 150px; height: 240px; bottom: 32%; }
+    .house { right: 6%; width: 130px; height: 120px; bottom: 32%; }
     .h-roof { top: -30px; }
     .h-roof::after { display: none; }
     .chimney { right: auto; left: 50%; transform: translateX(37px); }
-    .t-layer.l1 { width: 80px; height: 70px; }
-    .t-layer.l2 { width: 120px; height: 90px; top: 75px; }
-    .t-layer.l3 { width: 160px; height: 110px; top: 140px; }
+    .t-svg { width: 140px; height: 185px; top: 22px; }
     .gifts { gap: 8px; }
     .gift .box { width: 50px; height: 40px; }
     .gift .lid { width: 58px; }
@@ -533,11 +527,49 @@
       <div class="tree-wrap" id="tree">
         <div class="tree">
           <div class="t-star"></div>
-          <div class="t-layer l1"></div>
-          <div class="t-layer l2"></div>
-          <div class="t-layer l3"></div>
+          <svg class="t-svg" viewBox="0 0 200 280" fill="none" aria-hidden="true">
+            <!-- 七层扁弧枝叶（仿图一线稿树） -->
+            <g stroke="#f4f7ff" stroke-width="1.6" stroke-linecap="round">
+              <path d="M84 30 Q100 24 116 30" opacity=".95"/>
+              <path d="M66 66 Q100 58 134 66" opacity=".9"/>
+              <path d="M48 106 Q100 96 152 106" opacity=".9"/>
+              <path d="M30 148 Q100 136 170 148" opacity=".85"/>
+              <path d="M16 188 Q100 176 184 188" opacity=".85"/>
+              <path d="M12 224 Q100 212 188 224" opacity=".8"/>
+              <path d="M20 256 Q100 246 180 256" opacity=".8"/>
+            </g>
+            <!-- 每层下垂的细枝叶 -->
+            <g stroke="rgba(244,247,255,.28)" stroke-width="1">
+              <path d="M70 66 v9 M86 65 v11 M100 64 v12 M114 65 v11 M130 66 v9
+                       M52 106 v11 M72 104 v13 M92 103 v14 M112 103 v14 M132 104 v13 M150 106 v11
+                       M34 148 v12 M56 145 v15 M80 143 v16 M100 142 v17 M120 143 v16 M144 145 v15 M166 148 v12
+                       M20 188 v12 M44 185 v15 M70 183 v17 M100 181 v18 M130 183 v17 M156 185 v15 M180 188 v12
+                       M18 224 v12 M46 221 v15 M74 219 v17 M100 218 v18 M126 219 v17 M154 221 v15 M182 224 v12
+                       M28 256 v11 M54 253 v14 M80 251 v16 M100 250 v16 M120 251 v16 M146 253 v14 M172 256 v11"/>
+            </g>
+            <!-- 螺旋灯带（白/金光点） -->
+            <g>
+              <circle cx="100" cy="36" r="1.8" fill="#f4f7ff"/>
+              <circle cx="112" cy="52" r="1.6" fill="#d8b873"/>
+              <circle cx="118" cy="74" r="1.6" fill="#f4f7ff"/>
+              <circle cx="100" cy="92" r="1.6" fill="#f4f7ff"/>
+              <circle cx="78" cy="104" r="1.6" fill="#d8b873"/>
+              <circle cx="60" cy="122" r="1.6" fill="#f4f7ff"/>
+              <circle cx="64" cy="146" r="1.8" fill="#f4f7ff"/>
+              <circle cx="92" cy="162" r="1.6" fill="#d8b873"/>
+              <circle cx="126" cy="172" r="1.6" fill="#f4f7ff"/>
+              <circle cx="150" cy="188" r="1.8" fill="#f4f7ff"/>
+              <circle cx="148" cy="210" r="1.6" fill="#d8b873"/>
+              <circle cx="118" cy="226" r="1.6" fill="#f4f7ff"/>
+              <circle cx="80" cy="232" r="1.6" fill="#f4f7ff"/>
+              <circle cx="52" cy="244" r="1.6" fill="#d8b873"/>
+              <circle cx="60" cy="262" r="1.8" fill="#f4f7ff"/>
+              <circle cx="100" cy="268" r="1.6" fill="#f4f7ff"/>
+              <circle cx="140" cy="262" r="1.6" fill="#f4f7ff"/>
+              <circle cx="168" cy="246" r="1.6" fill="#d8b873"/>
+            </g>
+          </svg>
           <div class="trunk"></div>
-          <!-- 彩球由 JS 生成 -->
         </div>
       </div>
 
@@ -602,7 +634,7 @@
   const ctx = canvas.getContext('2d');
   let W, H, flakes = [];
   const isMobile = window.innerWidth < 600;
-  const FLAKE_COUNT = isMobile ? 70 : 160;
+  const FLAKE_COUNT = isMobile ? 56 : 128;
   const mouse = { x: -9999, y: -9999, active: false };
 
   function resize() {
@@ -1159,7 +1191,7 @@
     if(state.stage==='ascend') drawAscend(now);
     else if(state.stage==='tree'){
       drawTree(t_global);
-      if(!state.transitioning && (t_global-state.treeStart)>4.6) beginTransition();
+      if(!state.transitioning && (t_global-state.treeStart)>10) beginTransition();
     }
     requestAnimationFrame(loop);
   }
