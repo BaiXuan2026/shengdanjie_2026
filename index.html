@@ -87,7 +87,7 @@
 
   /* ---------- 圣诞树 ---------- */
   .tree-wrap {
-    position: absolute; bottom: 30%; left: 16%;
+    position: absolute; bottom: calc(30% - 80px); left: 16%;
     width: 200px; height: 300px;
     z-index: 5;
     cursor: pointer;
@@ -126,7 +126,7 @@
 
   /* ---------- 小屋 ---------- */
   .house {
-    position: absolute; bottom: 30%; right: 14%;
+    position: absolute; bottom: calc(30% - 80px); right: 14%;
     width: 170px; height: 150px;
     z-index: 5;
   }
@@ -321,8 +321,8 @@
   body.groove .house { animation-delay: .6s; }
 
   @media (max-width: 600px) {
-    .tree-wrap { left: 6%; width: 150px; height: 240px; bottom: 32%; }
-    .house { right: 6%; width: 130px; height: 120px; bottom: 32%; }
+    .tree-wrap { left: 6%; width: 150px; height: 240px; bottom: calc(32% - 80px); }
+    .house { right: 6%; width: 130px; height: 120px; bottom: calc(32% - 80px); }
     .h-roof { top: -30px; }
     .h-roof::after { display: none; }
     .chimney { right: auto; left: 50%; transform: translateX(37px); }
@@ -338,12 +338,19 @@
     background:#0a0f22; color:#f4f7ff; overflow:hidden;
     font-family:'Noto Serif SC','Songti SC',serif;
     -webkit-font-smoothing:antialiased;
-    transition:opacity 1.6s ease;
+    transition:opacity 3s ease;
     --ix-night:#0a0f22; --ix-ink:#f4f7ff; --ix-gold:#d8b873;
     --ix-line:rgba(244,247,255,.5); --ix-line-soft:rgba(244,247,255,.22);
     --ix-latin:'Cormorant Garamond','Noto Serif SC',serif;
   }
   #introOverlay.gone{opacity:0;pointer-events:none}
+  /* 主场景淡入：初始隐藏，.scene-ready 时 3 秒淡入 */
+  #snow, .title, .subtitle, .music-btn, .stage{opacity:0}
+  body.scene-ready #snow,
+  body.scene-ready .title,
+  body.scene-ready .subtitle,
+  body.scene-ready .music-btn,
+  body.scene-ready .stage{opacity:1;transition:opacity 3s ease}
   #introCanvas{position:absolute;inset:0;display:block;z-index:0}
   #introOverlay .ix-stage{
     position:absolute;inset:0;z-index:2;
@@ -1238,8 +1245,17 @@
   }
   function beginTransition(){
     state.transitioning=true;
-    overlay.classList.add('gone');
-    setTimeout(()=>{ running=false; overlay.style.display='none'; },1800);
+    /* 前面 4 秒保持不动 */
+    setTimeout(()=>{
+      /* 接着 3 秒淡出开场树 */
+      overlay.classList.add('gone');
+      setTimeout(()=>{
+        running=false;
+        overlay.style.display='none';
+        /* 再 3 秒淡入主场景 */
+        document.body.classList.add('scene-ready');
+      }, 3000);
+    }, 4000);
   }
 })();
 </script>
