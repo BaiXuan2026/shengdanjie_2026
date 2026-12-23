@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圣诞贺卡 · 写给你的心愿</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============ 基础与配色 ============ */
+:root{
+  --night:#0a0f22;          /* 夜空深蓝（后期三色之一） */
+  --ink:#f4f7ff;            /* 发光白（后期三色之一） */
+  --gold:#d8b873;           /* 暖金（后期三色之一） */
+  --line:rgba(244,247,255,.5);
+  --line-soft:rgba(244,247,255,.22);
+  --serif:'Noto Serif SC', 'Songti SC', serif;
+  --latin:'Cormorant Garamond', 'Noto Serif SC', serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:var(--night);
+  color:var(--ink);
+  font-family:var(--serif);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+
+.stage{
+  position:fixed;inset:0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:34px;
+}
+.hidden{display:none !important}
+
+.hint{
+  font-size:13px;font-weight:300;letter-spacing:.35em;
+  color:rgba(244,247,255,.55);text-indent:.35em;
+  animation:breathe 2.6s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{opacity:.45}50%{opacity:.9}}
+
+/* ============ 信封 ============ */
+.envelope{
+  position:relative;width:min(330px,82vw);height:215px;
+  cursor:pointer;
+  filter:drop-shadow(0 0 14px rgba(244,247,255,.12));
+  transition:transform .5s ease;
+}
+.envelope:hover{transform:translateY(-4px)}
+.env-static{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+
+.env-flap{
+  position:absolute;left:0;top:0;width:100%;height:62%;z-index:3;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  border-bottom:1.5px solid var(--line);
+  background:rgba(244,247,255,.04);
+  transform-origin:top center;
+  transition:transform .9s cubic-bezier(.3,.7,.3,1), z-index 0s .45s;
+  backface-visibility:hidden;
+}
+.envelope.open .env-flap{
+  transform:rotateX(180deg);z-index:1;
+}
+.env-paper{
+  position:absolute;left:7%;top:9%;width:86%;height:78%;z-index:2;
+  border:1.5px solid var(--line-soft);border-radius:5px;
+  background:rgba(10,15,34,.85);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform 1.1s cubic-bezier(.2,.8,.25,1) .25s, opacity .8s .25s;
+}
+.env-paper span{
+  font-family:var(--latin);font-size:15px;letter-spacing:.45em;
+  color:var(--gold);text-indent:.45em;
+}
+.envelope.open .env-paper{transform:translateY(-128%) scale(.96);opacity:0}
+
+/* ============ 贺卡 ============ */
+.card-wrap{
+  perspective:1500px;
+  opacity:0;transform:translateY(46px) scale(.92);
+  transition:opacity 1s ease .35s, transform 1s cubic-bezier(.2,.8,.25,1) .35s;
+}
+.stage.show .card-wrap{opacity:1;transform:translateY(0) scale(1)}
+
+.card{
+  position:relative;width:min(350px,86vw);height:470px;
+  transform-style:preserve-3d;
+  transition:transform 1.1s cubic-bezier(.25,.7,.25,1);
+  cursor:pointer;
+}
+.card.flipped{transform:rotateY(180deg)}
+.card-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:1.5px solid var(--line);border-radius:16px;
+  background:rgba(244,247,255,.035);
+  box-shadow:0 0 30px rgba(244,247,255,.09), inset 0 0 34px rgba(216,184,115,.05);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:38px 32px;gap:22px;
+}
+.card-face.inner{transform:rotateY(180deg)}
+
+/* 四角金线 */
+.corner{position:absolute;width:22px;height:22px;border:1.5px solid var(--gold);opacity:.8}
+.corner.tl{top:14px;left:14px;border-right:none;border-bottom:none;border-radius:6px 0 0 0}
+.corner.tr{top:14px;right:14px;border-left:none;border-bottom:none;border-radius:0 6px 0 0}
+.corner.bl{bottom:14px;left:14px;border-right:none;border-top:none;border-radius:0 0 0 6px}
+.corner.br{bottom:14px;right:14px;border-left:none;border-top:none;border-radius:0 0 0 6px}
+
+/* 正面 */
+.front-en{
+  font-family:var(--latin);font-style:italic;font-size:17px;letter-spacing:.32em;
+  color:var(--gold);text-indent:.32em;
+}
+.front-title{
+  font-size:34px;font-weight:600;letter-spacing:.28em;text-indent:.28em;
+  text-shadow:0 0 18px rgba(244,247,255,.35);
+}
+.divider{display:flex;align-items:center;gap:12px;color:var(--gold);opacity:.8}
+.divider::before,.divider::after{content:"";width:46px;height:1px;background:var(--line-soft)}
+.divider svg{display:block}
+.front-sub{font-size:13px;font-weight:300;letter-spacing:.3em;color:rgba(244,247,255,.6);text-indent:.3em}
+.deco{position:absolute;top:52%;width:34px;height:52px;transform:translateY(-50%);opacity:.85}
+.deco.left{left:24px}
+.deco.right{right:24px}
+.deco-top{position:absolute;top:24px;left:50%;width:22px;height:34px;transform:translateX(-50%)}
+
+/* 内页 */
+.inner-title{font-size:24px;font-weight:600;letter-spacing:.4em;text-indent:.4em}
+.inner-rule{width:40px;height:1px;background:var(--gold);opacity:.7}
+#wish{
+  width:100%;min-height:148px;resize:none;outline:none;
+  background:transparent;border:none;border-bottom:1px solid var(--line-soft);
+  color:var(--ink);font-family:var(--serif);font-weight:300;font-size:16px;line-height:1.9;
+  letter-spacing:.08em;padding:10px 4px;
+  transition:border-color .4s;
+}
+#wish:focus{border-bottom-color:var(--gold)}
+#wish::placeholder{color:rgba(244,247,255,.32);letter-spacing:.15em}
+.inner-foot{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.count{font-family:var(--latin);font-size:13px;letter-spacing:.15em;color:rgba(244,247,255,.5)}
+.next-btn{
+  appearance:none;border:1px solid var(--line);background:transparent;
+  color:var(--ink);font-family:var(--serif);font-weight:300;font-size:13px;
+  letter-spacing:.18em;text-indent:.18em;padding:11px 16px;border-radius:999px;
+  cursor:pointer;display:flex;align-items:center;gap:8px;
+  transition:border-color .4s, color .4s, box-shadow .4s;
+}
+.next-btn:hover{border-color:var(--gold);color:var(--gold);box-shadow:0 0 16px rgba(216,184,115,.18)}
+.next-btn .arrow{font-family:var(--latin)}
+.next-btn.shake{animation:shake .45s ease}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}80%{transform:translateX(4px)}
+}
+
+/* 结尾树阶段的落款 */
+.final-note{
+  position:fixed;left:0;right:0;bottom:9%;z-index:2;text-align:center;
+  font-size:14px;font-weight:300;letter-spacing:.28em;color:rgba(244,247,255,.75);
+  opacity:0;transition:opacity 1.6s ease;
+}
+.final-note.show{opacity:1}
+.final-note .gold{color:var(--gold)}
+
+@media (max-width:480px){
+  .front-title{font-size:28px}
+  .card{height:440px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<!-- ===== 视图一：信封 ===== -->
+<div id="envStage" class="stage">
+  <div class="envelope" id="envelope" role="button" aria-label="打开信封">
+    <svg class="env-static" viewBox="0 0 330 215" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="1" y="1" width="328" height="213" rx="8" fill="rgba(244,247,255,.03)" stroke="rgba(244,247,255,.5)" stroke-width="1.5"/>
+      <path d="M3 212 L165 118 L327 212" fill="none" stroke="rgba(244,247,255,.25)" stroke-width="1.25"/>
+    </svg>
+    <div class="env-paper"><span>TO YOU</span></div>
+    <div class="env-flap"></div>
+  </div>
+  <p class="hint">点击信封 · 拆开这份圣诞心意</p>
+</div>
+
+<!-- ===== 视图二：贺卡 ===== -->
+<div id="cardStage" class="stage hidden">
+  <div class="card-wrap">
+    <div class="card" id="card" role="button" aria-label="打开贺卡">
+      <!-- 正面 -->
+      <div class="card-face front">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <svg class="deco-top" viewBox="0 0 24 36" fill="none" aria-hidden="true">
+          <line x1="12" y1="0" x2="12" y2="13" stroke="rgba(244,247,255,.4)" stroke-width="1"/>
+          <path d="M12 16l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7L5.2 21l4.7-.7z" stroke="#d8b873" stroke-width="1" stroke-linejoin="round"/>
+        </svg>
+        <svg class="deco left" viewBox="0 0 40 62" fill="none" aria-hidden="true">
+          <path d="M20 6 L9 26 L15 26 L5 44 L35 44 L25 26 L31 26 Z" stroke="rgba(244,247,255,.5)" stroke-width="1.2" stroke-linejoin="round"/>
+          <line x1="20" y1="44" x2="20" y2="55" stroke="rgba(244,247,255,.5)" stroke-width="1.2"/>
+          <circle cx="20" cy="14" r="1.6" fill="#d8b873"/>
+        </svg>
+        <svg class="deco right" viewBox="0 0 40 62" fill="none" aria-hidden="true">
+          <path d="M20 14 C11 14 9 27 9 37 L7 45 L33 45 L31 37 C31 27 29 14 20 14 Z" stroke="rgba(244,247,255,.5)" stroke-width="1.2" stroke-linejoin="round"/>
+          <line x1="20" y1="6" x2="20" y2="14" stroke="rgba(244,247,255,.5)" stroke-width="1.2"/>
+          <circle cx="20" cy="49" r="2.4" stroke="#d8b873" stroke-width="1.2"/>
+        </svg>
+        <p class="front-en">Merry Christmas</p>
+        <h1 class="front-title">圣诞节快乐</h1>
+        <div class="divider">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1v12M1 7h12M2.8 2.8l8.4 8.4M11.2 2.8l-8.4 8.4" stroke="#d8b873" stroke-width="1"/>
+          </svg>
+        </div>
+        <p class="front-sub">愿新的一年 · 所求皆如愿</p>
+      </div>
+      <!-- 内页 -->
+      <div class="card-face inner">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <h2 class="inner-title">圣诞愿望</h2>
+        <div class="inner-rule"></div>
+        <textarea id="wish" maxlength="100" placeholder="写下你的圣诞愿望…" aria-label="圣诞愿望"></textarea>
+        <div class="inner-foot">
+          <span class="count"><span id="count">0</span> / 100</span>
+          <button id="nextBtn" class="next-btn" type="button">点击这里进行下一步 <span class="arrow">→</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="hint" id="cardHint">点击贺卡 · 翻开心愿</p>
+</div>
+
+<p class="final-note" id="finalNote"></p>
+
+<script>
+/* ============================================================
+   状态机：envelope → opening → cardFront → cardOpen → ascend → tree
+   ============================================================ */
+const state = {
+  stage:'envelope',
+  wish:'',
+  ascendStart:0,
+  treeShown:false
+};
+
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+let W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+/* ---------- 背景元素 ---------- */
+let stars = [], flakes = [];
+function buildScene(){
+  stars = []; flakes = [];
+  const starN = Math.floor(W * H / 9000);
+  for(let i=0;i<starN;i++){
+    stars.push({
+      x:Math.random()*W, y:Math.random()*H,
+      r:Math.random()*1.1 + .3,
+      phase:Math.random()*Math.PI*2,
+      speed:.4 + Math.random()*.9,
+      gold:Math.random()<.18
+    });
+  }
+  for(let i=0;i<70;i++){
+    flakes.push({
+      x:Math.random()*W, y:Math.random()*H,
+      r:Math.random()*2.2 + .8,
+      vy:.3 + Math.random()*.8,
+      vx:-.3 + Math.random()*.6,
+      phase:Math.random()*Math.PI*2
+    });
+  }
+}
+function resize(){
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = W*DPR; canvas.height = H*DPR;
+  canvas.style.width = W+'px'; canvas.style.height = H+'px';
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  buildScene();
+}
+window.addEventListener('resize', resize);
+resize();
+
+/* ---------- 工具 ---------- */
+const $ = id => document.getElementById(id);
+function ease(t){ return t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2; }
+function easeInOut(t){ return t<.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2; }
+
+/* 五角星路径 */
+function starPath(c, cx, cy, outer, inner, rot){
+  c.beginPath();
+  for(let i=0;i<10;i++){
+    const r = i%2===0 ? outer : inner;
+    const a = rot + i*Math.PI/5 - Math.PI/2;
+    const x = cx + Math.cos(a)*r, y = cy + Math.sin(a)*r;
+    i===0 ? c.moveTo(x,y) : c.lineTo(x,y);
+  }
+  c.closePath();
+}
+
+/* ============================================================
+   Canvas 绘制：按阶段分支
+   ============================================================ */
+function drawBackground(t){
+  // 夜空微光径向
+  const g = ctx.createRadialGradient(W/2, H*0.42, 0, W/2, H*0.42, Math.max(W,H)*0.7);
+  g.addColorStop(0, 'rgba(244,247,255,0.05)');
+  g.addColorStop(1, 'rgba(10,15,34,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0,0,W,H);
+
+  // 星空
+  for(const s of stars){
+    const a = .35 + .55*Math.abs(Math.sin(t*s.speed + s.phase));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+    ctx.fillStyle = s.gold ? `rgba(216,184,115,${a})` : `rgba(244,247,255,${a})`;
+    ctx.fill();
+  }
+}
+
+function drawFlakes(t){
+  if(state.stage==='ascend' || state.stage==='tree') return;
+  for(const f of flakes){
+    f.y += f.vy; f.x += f.vx + Math.sin(t + f.phase)*.2;
+    if(f.y > H+6){ f.y = -6; f.x = Math.random()*W; }
+    if(f.x < -6) f.x = W+6; if(f.x > W+6) f.x = -6;
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(244,247,255,.35)';
+    ctx.fill();
+  }
+}
+
+/* ---------- 街巷（化星飞行阶段） ---------- */
+function drawStreet(t, prog){
+  const horizon = H*0.84;
+  const houseW = Math.max(66, W*0.085);
+  ctx.lineWidth = 1.25;
+
+  for(let side=-1; side<=1; side+=2){
+    for(let r=0;r<2;r++){
+      const seed = (r*2 + (side<0?0:1))%4;
+      const bh = H*(0.14 + 0.06*seed/3);
+      const bw = houseW*(0.8 + 0.15*seed);
+      const bx = side<0 ? r*houseW*0.92 : W - houseW*0.92 - r*houseW*0.92;
+      const scroll = (t*30) % (bh+24);
+      const by = horizon - bh + scroll - (bh+24);
+
+      ctx.strokeStyle = 'rgba(244,247,255,.4)';
+      // 屋体
+      ctx.strokeRect(bx, by, bw, bh);
+      // 屋顶
+      ctx.beginPath();
+      ctx.moveTo(bx-7, by);
+      ctx.lineTo(bx+bw/2, by-bh*0.28);
+      ctx.lineTo(bx+bw+7, by);
+      ctx.stroke();
+      // 烟囱
+      ctx.strokeRect(bx+bw*0.66, by-bh*0.26, 8, 12);
+      // 窗（暖金小格）
+      const win = 7;
+      for(let wy=by+16; wy<by+bh*0.6; wy+=24){
+        for(let wx=bx+10; wx<bx+bw-14; wx+=20){
+          const lit = Math.sin(t*1.4 + wx*0.1 + wy) > -0.2;
+          ctx.fillStyle = lit ? 'rgba(216,184,115,.55)' : 'rgba(244,247,255,.12)';
+          ctx.fillRect(wx, wy, win, win);
+        }
+      }
+      // 小门
+      ctx.strokeRect(bx+bw/2-6, by+bh-20, 12, 20);
+    }
+  }
+  // 地平线
+  ctx.strokeStyle = 'rgba(244,247,255,.25)';
+  ctx.beginPath(); ctx.moveTo(0,horizon); ctx.lineTo(W,horizon); ctx.stroke();
+}
+
+/* ---------- 飞行星星轨迹 ---------- */
+function bezier(p0,p1,p2,p3,u){
+  const v=1-u;
+  return {
+    x:v*v*v*p0.x + 3*v*v*u*p1.x + 3*v*u*u*p2.x + u*u*u*p3.x,
+    y:v*v*v*p0.y + 3*v*v*u*p1.y + 3*v*u*u*p2.y + u*u*u*p3.y
+  };
+}
+
+function drawAscend(now){
+  const el = (now - state.ascendStart)/1000;
+  // 0–0.6 贺卡化星；0.6–2.2 穿街升空；2.2–3.6 拉远
+  const flyU = Math.min(1, Math.max(0,(el-0.6)/1.6));
+  const pull = easeInOut(Math.min(1, Math.max(0,(el-2.2)/1.4)));
+
+  const cx = W/2, cy = H/2;
+  const P0={x:cx,y:cy};
+  const P1={x:cx-W*0.18,y:H*0.78};
+  const P2={x:cx+W*0.16,y:H*0.62};
+  const P3={x:cx,y:H*0.30};
+  const p = bezier(P0,P1,P2,P3, ease(flyU));
+
+  // 街巷在穿街阶段浮现
+  if(el>0.5 && el<3.0){
+    const a = el<1 ? el/1 : Math.max(0,1-(el-2.2)/0.8);
+    ctx.save(); ctx.globalAlpha = Math.min(1,a);
+    drawStreet(el, flyU);
+    ctx.restore();
+  }
+
+  // 镜头拉远：星星与背景轻微收缩上移
+  ctx.save();
+  const zoom = 1 - pull*0.32;
+  ctx.translate(W/2, H/2); ctx.scale(zoom,zoom); ctx.translate(-W/2,-H/2);
+
+  // 拖尾小星
+  for(let i=1;i<=4;i++){
+    const tu = Math.max(0, flyU - i*0.05);
+    const tp = bezier(P0,P1,P2,P3, ease(tu));
+    ctx.beginPath();
+    ctx.arc(tp.x, tp.y, 3-i*0.5, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(216,184,115,${0.35-i*0.07})`;
+    ctx.fill();
+  }
+
+  // 主星
+  const appear = Math.min(1, el/0.5);
+  ctx.shadowColor = 'rgba(216,184,115,.9)';
+  ctx.shadowBlur = 22;
+  starPath(ctx, p.x, p.y, 15*appear, 6.5*appear, t_global*1.2);
+  ctx.fillStyle = 'rgba(216,184,115,.95)';
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.restore();
+
+  if(el >= 3.6 && !state.treeShown){
+    state.treeShown = true;
+    state.stage = 'tree';
+    showFinalNote();
+  }
+}
+
+/* ---------- 旋转圣诞树 ---------- */
+let treeOrnaments = [];
+function buildTree(){
+  treeOrnaments = [];
+  const layers = 5;
+  for(let i=0;i<26;i++){
+    const layer = Math.floor(Math.random()*layers);
+    const u = Math.random()*0.8 - 0.4;
+    treeOrnaments.push({layer, u, uy:0.4+Math.random()*0.3, gold:Math.random()<.4, phase:Math.random()*Math.PI*2});
+  }
+}
+buildTree();
+
+function drawTree(t){
+  const cx = W/2;
+  const baseY = H*0.82;
+  const treeH = Math.min(H*0.56, W*0.62);
+  const topY = baseY - treeH;
+  const sway = Math.sin(t*0.6)*0.12;          // 模拟缓慢绕竖轴旋转
+  const sx = 1 - 0.16*Math.abs(Math.sin(t*0.5));
+
+  ctx.save();
+  ctx.translate(cx, baseY);
+  ctx.scale(sx, 1);
+  ctx.lineWidth = 1.5;
+
+  const layers = 5;
+  for(let i=0;i<layers;i++){
+    const lt = i/layers;
+    const yTop = topY + (baseY-topY)*lt*0.82;
+    const yBot = topY + (baseY-topY)*(lt*0.82 + 0.22);
+    const halfW = treeH*0.30*(0.25 + lt*0.85);
+    ctx.strokeStyle = 'rgba(244,247,255,.85)';
+    ctx.beginPath();
+    ctx.moveTo(0, yTop - baseY);
+    ctx.lineTo(-halfW, yBot - baseY);
+    ctx.lineTo(halfW, yBot - baseY);
+    ctx.closePath();
+    ctx.stroke();
+  }
+  // 树干
+  ctx.strokeStyle = 'rgba(244,247,255,.6)';
+  ctx.beginPath();
+  ctx.moveTo(-9, 0); ctx.lineTo(-9, 22); ctx.lineTo(9, 22); ctx.lineTo(9, 0);
+  ctx.stroke();
+
+  // 挂饰
+  for(const o of treeOrnaments){
+    const lt = o.layer/layers;
+    const yTop = topY + (baseY-topY)*lt*0.82;
+    const yBot = topY + (baseY-topY)*(lt*0.82 + 0.22);
+    const halfW = treeH*0.30*(0.25 + lt*0.85);
+    const x = o.u*halfW;
+    const y = (yTop + (yBot-yTop)*o.uy) - baseY;
+    const tw = .6 + .4*Math.sin(t*1.5 + o.phase);
+    ctx.beginPath();
+    ctx.arc(x, y, 2.4, 0, Math.PI*2);
+    ctx.fillStyle = o.gold ? `rgba(216,184,115,${tw})` : `rgba(244,247,255,${tw})`;
+    ctx.fill();
+  }
+
+  // 树顶星
+  ctx.shadowColor = 'rgba(216,184,115,.9)';
+  ctx.shadowBlur = 18;
+  starPath(ctx, 0, topY - baseY - 12, 13, 5.5, t*0.8);
+  ctx.fillStyle = 'rgba(216,184,115,.95)';
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  ctx.restore();
+}
+
+/* ---------- 主循环 ---------- */
+let t_global = 0;
+function loop(now){
+  t_global = now/1000;
+  ctx.clearRect(0,0,W,H);
+  drawBackground(t_global);
+  drawFlakes(t_global);
+
+  if(state.stage==='ascend'){
+    drawAscend(now);
+  }else if(state.stage==='tree'){
+    drawTree(t_global);
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ============================================================
+   交互流程
+   ============================================================ */
+const envelope = $('envelope');
+const cardStage = $('cardStage');
+const card = $('card');
+const cardHint = $('cardHint');
+const wishEl = $('wish');
+const countEl = $('count');
+const nextBtn = $('nextBtn');
+
+/* 1. 点击信封 → 开启 */
+envelope.addEventListener('click', () => {
+  if(state.stage!=='envelope') return;
+  state.stage = 'opening';
+  envelope.classList.add('open');
+  cardHint.textContent = '点击贺卡 · 翻开心愿';
+
+  setTimeout(() => {
+    $('envStage').classList.add('hidden');
+    cardStage.classList.remove('hidden');
+    requestAnimationFrame(()=> cardStage.classList.add('show'));
+    state.stage = 'cardFront';
+  }, 1200);
+});
+
+/* 2. 点击贺卡 → 翻开内页 */
+card.addEventListener('click', (e) => {
+  if(state.stage==='cardFront'){
+    state.stage = 'cardOpen';
+    card.classList.add('flipped');
+    cardHint.textContent = '写下愿望 · 再走向下一步';
+    setTimeout(()=> wishEl.focus(), 700);
+  }
+});
+
+/* 字数统计 */
+wishEl.addEventListener('input', () => {
+  countEl.textContent = wishEl.value.length;
+});
+
+/* 3. 下一步 → 化星飞行 */
+nextBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  state.wish = wishEl.value.trim();
+  if(!state.wish){
+    nextBtn.classList.remove('shake');
+    void nextBtn.offsetWidth;
+    nextBtn.classList.add('shake');
+    cardHint.textContent = '先写下你的圣诞愿望吧';
+    return;
+  }
+  beginAscend();
+});
+
+function beginAscend(){
+  state.stage = 'ascend';
+  state.ascendStart = performance.now();
+  cardStage.classList.add('hidden');
+}
+
+function showFinalNote(){
+  const note = $('finalNote');
+  if(state.wish){
+    note.innerHTML = `<span class="gold">✦</span>  ${state.wish}  <span class="gold">✦</span>`;
+  }else{
+    note.textContent = '愿你被这个世界温柔以待';
+  }
+  note.classList.add('show');
+}
+</script>
+</body>
+</html>

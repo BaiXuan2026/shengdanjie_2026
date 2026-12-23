@@ -4,12 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>圣诞夜 · Merry Christmas</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; overflow: hidden; }
   body {
     font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-    background: linear-gradient(180deg, #0a1230 0%, #1a2350 45%, #3a2a5a 72%, #c46a3a 92%, #e89a5a 100%);
+    background: linear-gradient(180deg, #0a0f22 0%, #0d1430 55%, #141b3d 100%);
     color: #fff;
     position: relative;
     user-select: none;
@@ -45,8 +47,9 @@
   .moon {
     position: absolute; top: 8%; right: 12%;
     width: 90px; height: 90px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fff8e1, #ffe9a8 60%, #f5d77a);
-    box-shadow: 0 0 40px 10px rgba(255, 233, 168, .55), 0 0 90px 30px rgba(255, 233, 168, .2);
+    background: transparent;
+    border: 2px solid rgba(216,184,115,.85);
+    box-shadow: 0 0 30px 6px rgba(216,184,115,.35), inset 0 0 22px rgba(216,184,115,.18);
     cursor: pointer;
     transition: transform .2s;
     z-index: 5;
@@ -66,25 +69,20 @@
     background:
       linear-gradient(135deg, transparent 49.5%, #141a3a 50%) 0 0 / 240px 160px,
       linear-gradient(225deg, transparent 49.5%, #1c2348 50%) 120px 0 / 240px 160px;
-    opacity: .8;
+    opacity: 0;
     z-index: 1;
   }
 
-  /* ---------- 地面（雪地） ---------- */
+  /* ---------- 地面（线稿地平线） ---------- */
   .ground {
-    position: absolute; bottom: 0; left: 0; right: 0; height: 26%;
-    background: linear-gradient(180deg, #f4f7ff 0%, #dde6ff 100%);
-    border-radius: 50% 50% 0 0 / 80px 80px 0 0;
-    box-shadow: 0 -10px 30px rgba(180, 200, 255, .3);
+    position: absolute; bottom: 0; left: 0; right: 0; height: 14%;
+    background: transparent;
+    border-top: 1.5px solid rgba(244, 247, 255, .35);
+    box-shadow: 0 -8px 24px rgba(244, 247, 255, .06);
     z-index: 4;
   }
   .ground::before {
-    content: ""; position: absolute; top: -14px; left: 0; right: 0; height: 28px;
-    background:
-      radial-gradient(circle at 10% 100%, #f4f7ff 0 16px, transparent 17px),
-      radial-gradient(circle at 30% 100%, #f4f7ff 0 20px, transparent 21px),
-      radial-gradient(circle at 55% 100%, #f4f7ff 0 14px, transparent 15px),
-      radial-gradient(circle at 78% 100%, #f4f7ff 0 22px, transparent 23px);
+    content: none;
   }
 
   /* ---------- 圣诞树 ---------- */
@@ -106,15 +104,17 @@
   @keyframes starSpin { 0%{transform:translateX(-50%) rotate(0)} 100%{transform:translateX(-50%) rotate(360deg)} }
   .t-layer {
     position: absolute; left: 50%; transform: translateX(-50%);
-    background: linear-gradient(180deg, #2f8f4f, #1d6e38);
+    background: rgba(244, 247, 255, .05);
     clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    filter: drop-shadow(0 0 6px rgba(244, 247, 255, .55));
   }
   .t-layer.l1 { top: 30px; width: 110px; height: 90px; }
   .t-layer.l2 { top: 90px; width: 160px; height: 110px; }
   .t-layer.l3 { top: 170px; width: 210px; height: 130px; }
   .trunk {
     position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 26px; height: 30px; background: #6b3f1d; border-radius: 4px;
+    width: 26px; height: 30px; background: transparent;
+    border: 1.5px solid rgba(244, 247, 255, .5); border-radius: 2px;
   }
   /* 彩球 */
   .ornament {
@@ -138,8 +138,8 @@
     width: 0; height: 0;
     border-left: 95px solid transparent;
     border-right: 95px solid transparent;
-    border-bottom: 60px solid #a33;
-    filter: drop-shadow(0 2px 0 #7a2222);
+    border-bottom: 60px solid rgba(244, 247, 255, .5);
+    filter: drop-shadow(0 0 8px rgba(244, 247, 255, .45));
   }
   .h-roof::after { /* 雪顶 */
     content: ""; position: absolute; top: -8px; left: -95px; width: 190px; height: 14px;
@@ -147,32 +147,35 @@
   }
   .h-body {
     position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 140px; height: 92px; background: #d9a066;
-    border: 3px solid #8a5a2b; border-radius: 4px;
+    width: 140px; height: 92px; background: rgba(244, 247, 255, .04);
+    border: 1.5px solid rgba(244, 247, 255, .55); border-radius: 3px;
   }
   .h-door {
     position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 34px; height: 56px; background: #5a3318; border-radius: 18px 18px 0 0;
+    width: 34px; height: 56px; background: transparent;
+    border: 1.5px solid rgba(244, 247, 255, .5); border-radius: 18px 18px 0 0;
   }
   .h-window {
     position: absolute; top: 18px; width: 30px; height: 30px;
-    background: #3a2a1a; border: 3px solid #8a5a2b; border-radius: 3px;
-    cursor: pointer; transition: background .3s, box-shadow .3s;
+    background: transparent; border: 1.5px solid rgba(244, 247, 255, .55); border-radius: 3px;
+    cursor: pointer; transition: background .3s, box-shadow .3s, border-color .3s;
   }
   .h-window.left { left: 16px; }
   .h-window.right { right: 16px; }
   .h-window.on {
-    background: #ffe27a;
-    box-shadow: 0 0 18px 6px rgba(255, 210, 90, .7);
+    background: rgba(216, 184, 115, .25);
+    border-color: rgba(216, 184, 115, .9);
+    box-shadow: 0 0 18px 4px rgba(216, 184, 115, .45);
   }
   .h-window::before, .h-window::after {
-    content: ""; position: absolute; background: #8a5a2b;
+    content: ""; position: absolute; background: rgba(244, 247, 255, .55);
   }
   .h-window::before { left: 50%; top: 0; bottom: 0; width: 3px; transform: translateX(-50%); }
   .h-window::after { top: 50%; left: 0; right: 0; height: 3px; transform: translateY(-50%); }
   .chimney {
     position: absolute; top: 6px; right: 26px; width: 22px; height: 50px;
-    background: #7a2222; border-radius: 3px; z-index: -1;
+    background: transparent; border: 1.5px solid rgba(244, 247, 255, .5);
+    border-radius: 2px; z-index: -1;
   }
   .smoke {
     position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
@@ -202,15 +205,19 @@
   .gift .box {
     width: 64px; height: 50px; border-radius: 4px;
     position: relative;
-    box-shadow: inset 0 -6px 0 rgba(0,0,0,.18);
+    background: transparent;
+    border: 1.5px solid rgba(244, 247, 255, .55);
+    box-shadow: 0 0 10px rgba(244, 247, 255, .2);
   }
   .gift .lid {
     position: absolute; top: -10px; left: -4px; width: 72px; height: 16px; border-radius: 4px;
+    background: transparent;
+    border: 1.5px solid rgba(244, 247, 255, .55);
     transition: transform .45s cubic-bezier(.34,1.56,.64,1), opacity .4s;
   }
   .gift .ribbon-v {
     position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
-    width: 10px; border-radius: 2px;
+    width: 2px; border-radius: 1px; background: rgba(216, 184, 115, .8);
   }
   .gift .bow {
     position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
@@ -218,7 +225,7 @@
   }
   .gift .bow::before, .gift .bow::after {
     content: ""; position: absolute; top: 0; width: 14px; height: 14px; border-radius: 50%;
-    background: inherit;
+    background: transparent; border: 1.5px solid rgba(216, 184, 115, .85);
   }
   .gift .bow::before { left: 0; transform: rotate(-20deg); }
   .gift .bow::after { right: 0; transform: rotate(20deg); }
@@ -227,45 +234,38 @@
   .gift.open .box { animation: boxShake .3s ease; }
   @keyframes boxShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-3px)} 75%{transform:translateX(3px)} }
 
-  /* 不同颜色礼物 */
-  .gift.g1 .box { background: #d94545; } .gift.g1 .lid { background: #b53030; } .gift.g1 .ribbon-v, .gift.g1 .bow { background: #ffd24a; }
-  .gift.g2 .box { background: #2e86de; } .gift.g2 .lid { background: #1e65b0; } .gift.g2 .ribbon-v, .gift.g2 .bow { background: #fff; }
-  .gift.g3 .box { background: #27ae60; } .gift.g3 .lid { background: #1e8449; } .gift.g3 .ribbon-v, .gift.g3 .bow { background: #e74c3c; }
-  .gift.g4 .box { background: #8e44ad; } .gift.g4 .lid { background: #6c3483; } .gift.g4 .ribbon-v, .gift.g4 .bow { background: #f1c40f; }
-  .gift.g5 .box { background: #e67e22; } .gift.g5 .lid { background: #b96515; } .gift.g5 .ribbon-v, .gift.g5 .bow { background: #fff; }
+  /* 礼物统一为线稿风：白描边盒身 + 金色丝带/蝴蝶结点缀（g3 为专属祝福，丝带金色强调） */
   .gift.g2 { transform: translateY(-8px); }
   .gift.g4 { transform: translateY(-6px); }
 
   /* ---------- 弹出祝福卡 ---------- */
   .wish-card {
     position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(.5);
-    background: linear-gradient(160deg, #fff8ec, #ffe9c2);
-    color: #7a2222; padding: 28px 36px; border-radius: 18px;
-    box-shadow: 0 12px 40px rgba(0,0,0,.35);
-    font-size: 22px; font-weight: 700; text-align: center;
+    background: rgba(13, 20, 48, .92);
+    color: #f4f7ff; padding: 28px 36px; border-radius: 14px;
+    box-shadow: 0 0 40px rgba(244, 247, 255, .12), 0 12px 40px rgba(0,0,0,.4);
+    font-size: 22px; font-weight: 600; text-align: center; letter-spacing: .08em;
     opacity: 0; pointer-events: none;
     transition: opacity .3s, transform .4s cubic-bezier(.34,1.56,.64,1);
     z-index: 999; max-width: 80vw;
-    border: 3px dashed #e67e22;
+    border: 1.5px solid rgba(216, 184, 115, .75);
   }
   .wish-card.show { opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto; }
-  .wish-card .sub { display:block; font-size: 13px; color:#b97a3a; margin-top:10px; font-weight:400;}
+  .wish-card .sub { display:block; font-size: 13px; color:rgba(216,184,115,.85); margin-top:10px; font-weight:400;}
 
   /* ---------- 标题 ---------- */
   .title {
     position: fixed; top: 6%; left: 50%; transform: translateX(-50%);
     font-size: clamp(30px, 6vw, 64px); font-weight: 900; letter-spacing: 3px;
-    background: linear-gradient(90deg, #ff5e62, #ffcc33, #5ee7ff, #ff5e62);
-    background-size: 300% 100%;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+    color: #f4f7ff;
     animation: hueFlow 5s linear infinite;
-    text-shadow: 0 0 30px rgba(255, 200, 100, .4);
+    text-shadow: 0 0 30px rgba(216, 184, 115, .5);
     z-index: 40; white-space: nowrap;
   }
   @keyframes hueFlow { 0%{background-position:0% 50%} 100%{background-position:300% 50%} }
   .subtitle {
     position: fixed; top: calc(6% + 60px); left: 50%; transform: translateX(-50%);
-    font-size: clamp(13px, 2vw, 18px); color: #ffd9a0; letter-spacing: 8px;
+    font-size: clamp(13px, 2vw, 18px); color: rgba(216, 184, 115, .85); letter-spacing: 8px;
     z-index: 40; opacity: 0; transition: opacity 1s;
   }
   .subtitle.show { opacity: 1; }
@@ -338,9 +338,181 @@
     .gift .lid { width: 58px; }
     .moon { width: 64px; height: 64px; }
   }
+  /* ============ 开场贺卡体验（作用域隔离，不污染原场景） ============ */
+  #introOverlay{
+    position:fixed; inset:0; z-index:9999;
+    background:#0a0f22; color:#f4f7ff; overflow:hidden;
+    font-family:'Noto Serif SC','Songti SC',serif;
+    -webkit-font-smoothing:antialiased;
+    transition:opacity 1.6s ease;
+    --ix-night:#0a0f22; --ix-ink:#f4f7ff; --ix-gold:#d8b873;
+    --ix-line:rgba(244,247,255,.5); --ix-line-soft:rgba(244,247,255,.22);
+    --ix-latin:'Cormorant Garamond','Noto Serif SC',serif;
+  }
+  #introOverlay.gone{opacity:0;pointer-events:none}
+  #introCanvas{position:absolute;inset:0;display:block;z-index:0}
+  #introOverlay .ix-stage{
+    position:absolute;inset:0;z-index:2;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;
+  }
+  #introOverlay .ix-hidden{display:none !important}
+  #introOverlay .ix-hint{
+    font-size:13px;font-weight:300;letter-spacing:.35em;text-indent:.35em;
+    color:rgba(244,247,255,.55);animation:ix-breathe 2.6s ease-in-out infinite;
+  }
+  @keyframes ix-breathe{0%,100%{opacity:.45}50%{opacity:.9}}
+  /* 信封 */
+  #introOverlay .ix-envelope{
+    position:relative;width:min(330px,82vw);height:215px;cursor:pointer;
+    filter:drop-shadow(0 0 14px rgba(244,247,255,.12));transition:transform .5s ease;
+  }
+  #introOverlay .ix-envelope:hover{transform:translateY(-4px)}
+  #introOverlay .ix-env-static{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+  #introOverlay .ix-env-flap{
+    position:absolute;left:0;top:0;width:100%;height:62%;z-index:3;
+    clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:1.5px solid var(--ix-line);
+    background:rgba(244,247,255,.04);transform-origin:top center;
+    transition:transform .9s cubic-bezier(.3,.7,.3,1),z-index 0s .45s;backface-visibility:hidden;
+  }
+  #introOverlay .ix-envelope.open .ix-env-flap{transform:rotateX(180deg);z-index:1}
+  #introOverlay .ix-env-paper{
+    position:absolute;left:7%;top:9%;width:86%;height:78%;z-index:2;
+    border:1.5px solid var(--ix-line-soft);border-radius:5px;background:rgba(10,15,34,.85);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform 1.1s cubic-bezier(.2,.8,.25,1) .25s,opacity .8s .25s;
+  }
+  #introOverlay .ix-env-paper span{font-family:var(--ix-latin);font-size:15px;letter-spacing:.45em;color:var(--ix-gold);text-indent:.45em}
+  #introOverlay .ix-envelope.open .ix-env-paper{transform:translateY(-128%) scale(.96);opacity:0}
+  /* 贺卡 */
+  #introOverlay .ix-card-wrap{perspective:1500px;opacity:0;transform:translateY(46px) scale(.92);transition:opacity 1s ease .35s,transform 1s cubic-bezier(.2,.8,.25,1) .35s}
+  #introOverlay .ix-stage.show .ix-card-wrap{opacity:1;transform:translateY(0) scale(1)}
+  #introOverlay .ix-card{
+    position:relative;width:min(350px,86vw);height:470px;transform-style:preserve-3d;
+    transition:transform 1.1s cubic-bezier(.25,.7,.25,1);cursor:pointer;
+  }
+  #introOverlay .ix-card.flipped{transform:rotateY(180deg)}
+  #introOverlay .ix-card-face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    border:1.5px solid var(--ix-line);border-radius:16px;background:rgba(244,247,255,.035);
+    box-shadow:0 0 30px rgba(244,247,255,.09),inset 0 0 34px rgba(216,184,115,.05);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:38px 32px;gap:22px;
+  }
+  #introOverlay .ix-card-face.ix-inner{transform:rotateY(180deg)}
+  #introOverlay .ix-corner{position:absolute;width:22px;height:22px;border:1.5px solid var(--ix-gold);opacity:.8}
+  #introOverlay .ix-corner.tl{top:14px;left:14px;border-right:none;border-bottom:none;border-radius:6px 0 0 0}
+  #introOverlay .ix-corner.tr{top:14px;right:14px;border-left:none;border-bottom:none;border-radius:0 6px 0 0}
+  #introOverlay .ix-corner.bl{bottom:14px;left:14px;border-right:none;border-top:none;border-radius:0 0 0 6px}
+  #introOverlay .ix-corner.br{bottom:14px;right:14px;border-left:none;border-top:none;border-radius:0 0 6px 0}
+  #introOverlay .ix-front-en{font-family:var(--ix-latin);font-style:italic;font-size:17px;letter-spacing:.32em;color:var(--ix-gold);text-indent:.32em}
+  #introOverlay .ix-front-title{font-size:34px;font-weight:600;letter-spacing:.28em;text-indent:.28em;text-shadow:0 0 18px rgba(244,247,255,.35)}
+  #introOverlay .ix-divider{display:flex;align-items:center;gap:12px;color:var(--ix-gold);opacity:.8}
+  #introOverlay .ix-divider::before,#introOverlay .ix-divider::after{content:"";width:46px;height:1px;background:var(--ix-line-soft)}
+  #introOverlay .ix-front-sub{font-size:13px;font-weight:300;letter-spacing:.3em;color:rgba(244,247,255,.6);text-indent:.3em}
+  #introOverlay .ix-front-sign{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:14px;font-weight:400;letter-spacing:.45em;text-indent:.45em;color:var(--ix-gold);opacity:.85}
+  #introOverlay .ix-deco{position:absolute;top:52%;width:34px;height:52px;transform:translateY(-50%);opacity:.85}
+  #introOverlay .ix-deco.left{left:24px}
+  #introOverlay .ix-deco.right{right:24px}
+  #introOverlay .ix-deco-top{position:absolute;top:24px;left:50%;width:22px;height:34px;transform:translateX(-50%)}
+  #introOverlay .ix-inner-title{font-size:24px;font-weight:600;letter-spacing:.4em;text-indent:.4em}
+  #introOverlay .ix-inner-rule{width:40px;height:1px;background:var(--ix-gold);opacity:.7}
+  #introOverlay #introWish{
+    width:100%;min-height:148px;resize:none;outline:none;background:transparent;border:none;
+    border-bottom:1px solid var(--ix-line-soft);color:var(--ix-ink);font-family:var(--ix-serif,'Noto Serif SC',serif);
+    font-weight:300;font-size:16px;line-height:1.9;letter-spacing:.08em;padding:10px 4px;transition:border-color .4s;
+  }
+  #introOverlay #introWish:focus{border-bottom-color:var(--ix-gold)}
+  #introOverlay #introWish::placeholder{color:rgba(244,247,255,.32);letter-spacing:.15em}
+  #introOverlay .ix-inner-foot{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  #introOverlay .ix-count{font-family:var(--ix-latin);font-size:13px;letter-spacing:.15em;color:rgba(244,247,255,.5)}
+  #introOverlay .ix-next-btn{
+    appearance:none;border:1px solid var(--ix-line);background:transparent;color:var(--ix-ink);
+    font-family:'Noto Serif SC',serif;font-weight:300;font-size:13px;letter-spacing:.18em;text-indent:.18em;
+    padding:11px 16px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px;
+    transition:border-color .4s,color .4s,box-shadow .4s;
+  }
+  #introOverlay .ix-next-btn:hover{border-color:var(--ix-gold);color:var(--ix-gold);box-shadow:0 0 16px rgba(216,184,115,.18)}
+  #introOverlay .ix-next-btn .arrow{font-family:var(--ix-latin)}
+  #introOverlay .ix-next-btn.shake{animation:ix-shake .45s ease}
+  @keyframes ix-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  #introOverlay .ix-final-note{
+    position:absolute;left:0;right:0;bottom:9%;z-index:2;text-align:center;
+    font-size:14px;font-weight:300;letter-spacing:.28em;color:rgba(244,247,255,.85);
+    opacity:0;transition:opacity 1.6s ease;
+  }
+  #introOverlay .ix-final-note.show{opacity:1}
+  #introOverlay .ix-final-note .gold{color:var(--ix-gold)}
+  @media (max-width:480px){
+    #introOverlay .ix-front-title{font-size:28px}
+    #introOverlay .ix-card{height:440px}
+  }
 </style>
 </head>
 <body>
+  <!-- ===== 开场贺卡体验（信封 → 贺卡 → 化星 → 圣诞树 → 自动进入） ===== -->
+  <div id="introOverlay">
+    <canvas id="introCanvas"></canvas>
+
+    <div id="introEnvStage" class="ix-stage">
+      <div class="ix-envelope" id="introEnvelope" role="button" aria-label="打开信封">
+        <svg class="ix-env-static" viewBox="0 0 330 215" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="1" y="1" width="328" height="213" rx="8" fill="rgba(244,247,255,.03)" stroke="rgba(244,247,255,.5)" stroke-width="1.5"/>
+          <path d="M3 212 L165 118 L327 212" fill="none" stroke="rgba(244,247,255,.25)" stroke-width="1.25"/>
+        </svg>
+        <div class="ix-env-paper"><span>TO YOU</span></div>
+        <div class="ix-env-flap"></div>
+      </div>
+      <p class="ix-hint">点击信封 · 拆开这份圣诞心意</p>
+    </div>
+
+    <div id="introCardStage" class="ix-stage ix-hidden">
+      <div class="ix-card-wrap">
+        <div class="ix-card" id="introCard" role="button" aria-label="打开贺卡">
+          <div class="ix-card-face ix-front">
+            <span class="ix-corner tl"></span><span class="ix-corner tr"></span>
+            <span class="ix-corner bl"></span><span class="ix-corner br"></span>
+            <svg class="ix-deco-top" viewBox="0 0 24 36" fill="none" aria-hidden="true">
+              <line x1="12" y1="0" x2="12" y2="13" stroke="rgba(244,247,255,.4)" stroke-width="1"/>
+              <path d="M12 16l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7L5.2 21l4.7-.7z" stroke="#d8b873" stroke-width="1" stroke-linejoin="round"/>
+            </svg>
+            <svg class="ix-deco left" viewBox="0 0 40 62" fill="none" aria-hidden="true">
+              <path d="M20 6 L9 26 L15 26 L5 44 L35 44 L25 26 L31 26 Z" stroke="rgba(244,247,255,.5)" stroke-width="1.2" stroke-linejoin="round"/>
+              <line x1="20" y1="44" x2="20" y2="55" stroke="rgba(244,247,255,.5)" stroke-width="1.2"/>
+              <circle cx="20" cy="14" r="1.6" fill="#d8b873"/>
+            </svg>
+            <svg class="ix-deco right" viewBox="0 0 40 62" fill="none" aria-hidden="true">
+              <path d="M20 14 C11 14 9 27 9 37 L7 45 L33 45 L31 37 C31 27 29 14 20 14 Z" stroke="rgba(244,247,255,.5)" stroke-width="1.2" stroke-linejoin="round"/>
+              <line x1="20" y1="6" x2="20" y2="14" stroke="rgba(244,247,255,.5)" stroke-width="1.2"/>
+              <circle cx="20" cy="49" r="2.4" stroke="#d8b873" stroke-width="1.2"/>
+            </svg>
+            <p class="ix-front-en">Merry Christmas</p>
+            <h1 class="ix-front-title">圣诞节快乐</h1>
+            <div class="ix-divider">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1v12M1 7h12M2.8 2.8l8.4 8.4M11.2 2.8l-8.4 8.4" stroke="#d8b873" stroke-width="1"/>
+              </svg>
+            </div>
+            <p class="ix-front-sub">愿新的一年 · 所求皆如愿</p>
+            <p class="ix-front-sign">致 借 景</p>
+          </div>
+          <div class="ix-card-face ix-inner">
+            <span class="ix-corner tl"></span><span class="ix-corner tr"></span>
+            <span class="ix-corner bl"></span><span class="ix-corner br"></span>
+            <h2 class="ix-inner-title">圣诞愿望</h2>
+            <div class="ix-inner-rule"></div>
+            <textarea id="introWish" maxlength="100" placeholder="写下你的圣诞愿望…" aria-label="圣诞愿望"></textarea>
+            <div class="ix-inner-foot">
+              <span class="ix-count"><span id="introCount">0</span> / 100</span>
+              <button id="introNextBtn" class="ix-next-btn" type="button">点击这里进行下一步 <span class="arrow">→</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="ix-hint" id="introCardHint">点击贺卡 · 翻开心愿</p>
+    </div>
+
+    <p class="ix-final-note" id="introFinalNote"></p>
+  </div>
+
   <div class="flash" id="flash"></div>
   <canvas id="snow"></canvas>
 
@@ -622,7 +794,7 @@
   ========================================================= */
   const tree = document.getElementById('tree');
   const treeEl = tree.querySelector('.tree');
-  const ballColors = ['#ff5e5e','#ffd24a','#5ec8ff','#ff8ad9','#9aff8a','#fff'];
+  const ballColors = ['#f4f7ff','#d8b873','#c9d4ff','#fff4d6','#e6ecff','#d8b873'];
   // 彩球坐标（相对 tree-wrap，百分比）
   const ballPos = [
     {x:50,y:42},{x:42,y:55},{x:58,y:55},{x:36,y:70},{x:50,y:68},{x:64,y:70},
@@ -764,6 +936,279 @@
   window.addEventListener('click', hideHint, { once: true });
   window.addEventListener('touchstart', hideHint, { once: true });
 
+})();
+</script>
+<script>
+/* ============================================================
+   开场贺卡体验（IIFE 隔离，不影响主场景）
+   状态：envelope → opening → cardFront → cardOpen → ascend → tree → (淡出进入主场景)
+   ============================================================ */
+(function(){
+  "use strict";
+  const overlay = document.getElementById('introOverlay');
+  const canvas = document.getElementById('introCanvas');
+  const ctx = canvas.getContext('2d');
+  const $ = id => document.getElementById(id);
+  const state = { stage:'envelope', wish:'', ascendStart:0, treeStart:0, transitioning:false };
+
+  let W=0, H=0, t_global=0, running=true;
+  const DPR = Math.min(window.devicePixelRatio||1, 2);
+  let stars=[], flakes=[];
+
+  function buildScene(){
+    stars=[]; flakes=[];
+    const starN = Math.floor(W*H/9000);
+    for(let i=0;i<starN;i++) stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1+.3,phase:Math.random()*Math.PI*2,speed:.4+Math.random()*.9,gold:Math.random()<.18});
+    for(let i=0;i<70;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.8,vy:.3+Math.random()*.8,vx:-.3+Math.random()*.6,phase:Math.random()*Math.PI*2});
+  }
+  function resize(){
+    W=window.innerWidth; H=window.innerHeight;
+    canvas.width=W*DPR; canvas.height=H*DPR;
+    canvas.style.width=W+'px'; canvas.style.height=H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    buildScene();
+  }
+  window.addEventListener('resize', resize); resize();
+
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+  function clamp(v,a,b){return v<a?a:v>b?b:v;}
+  function starPath(c,cx,cy,outer,inner,rot){
+    c.beginPath();
+    for(let i=0;i<10;i++){
+      const r=i%2===0?outer:inner, a=rot+i*Math.PI/5-Math.PI/2;
+      const x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r;
+      i===0?c.moveTo(x,y):c.lineTo(x,y);
+    }
+    c.closePath();
+  }
+  function bezier(p0,p1,p2,p3,u){const v=1-u;return{x:v*v*v*p0.x+3*v*v*u*p1.x+3*v*u*u*p2.x+u*u*u*p3.x,y:v*v*v*p0.y+3*v*v*u*p1.y+3*v*u*u*p2.y+u*u*u*p3.y};}
+
+  /* ---------- 背景：夜空 + 星 ---------- */
+  function drawBackground(t){
+    const g=ctx.createRadialGradient(W/2,H*0.42,0,W/2,H*0.42,Math.max(W,H)*0.7);
+    g.addColorStop(0,'rgba(244,247,255,0.05)'); g.addColorStop(1,'rgba(10,15,34,0)');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    for(const s of stars){
+      const a=.35+.55*Math.abs(Math.sin(t*s.speed+s.phase));
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=s.gold?`rgba(216,184,115,${a})`:`rgba(244,247,255,${a})`; ctx.fill();
+    }
+  }
+  function drawFlakes(t){
+    if(state.stage==='ascend'||state.stage==='tree') return;
+    for(const f of flakes){
+      f.y+=f.vy; f.x+=f.vx+Math.sin(t+f.phase)*.2;
+      if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}
+      if(f.x<-6)f.x=W+6; if(f.x>W+6)f.x=-6;
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+      ctx.fillStyle='rgba(244,247,255,.35)'; ctx.fill();
+    }
+  }
+
+  /* ---------- 街巷 ---------- */
+  function drawStreet(t){
+    const horizon=H*0.84, houseW=Math.max(66,W*0.085);
+    ctx.lineWidth=1.25;
+    for(let side=-1;side<=1;side+=2){
+      for(let r=0;r<2;r++){
+        const seed=(r*2+(side<0?0:1))%4;
+        const bh=H*(0.14+0.06*seed/3), bw=houseW*(0.8+0.15*seed);
+        const bx=side<0?r*houseW*0.92:W-houseW*0.92-r*houseW*0.92;
+        const scroll=(t*30)%(bh+24), by=horizon-bh+scroll-(bh+24);
+        ctx.strokeStyle='rgba(244,247,255,.4)';
+        ctx.strokeRect(bx,by,bw,bh);
+        ctx.beginPath(); ctx.moveTo(bx-7,by); ctx.lineTo(bx+bw/2,by-bh*0.28); ctx.lineTo(bx+bw+7,by); ctx.stroke();
+        ctx.strokeRect(bx+bw*0.66,by-bh*0.26,8,12);
+        for(let wy=by+16;wy<by+bh*0.6;wy+=24){
+          for(let wx=bx+10;wx<bx+bw-14;wx+=20){
+            const lit=Math.sin(t*1.4+wx*0.1+wy)>-0.2;
+            ctx.fillStyle=lit?'rgba(216,184,115,.55)':'rgba(244,247,255,.12)';
+            ctx.fillRect(wx,wy,7,7);
+          }
+        }
+        ctx.strokeRect(bx+bw/2-6,by+bh-20,12,20);
+      }
+    }
+    ctx.strokeStyle='rgba(244,247,255,.25)';
+    ctx.beginPath(); ctx.moveTo(0,horizon); ctx.lineTo(W,horizon); ctx.stroke();
+  }
+
+  /* ---------- 化星飞行 ---------- */
+  function drawAscend(now){
+    const el=(now-state.ascendStart)/1000;
+    const flyU=clamp((el-0.6)/1.6,0,1);
+    const cx=W/2;
+    const P0={x:cx,y:H/2}, P1={x:cx-W*0.18,y:H*0.78}, P2={x:cx+W*0.16,y:H*0.62}, P3={x:cx,y:H*0.30};
+    const p=bezier(P0,P1,P2,P3,ease(flyU));
+    if(el>0.5&&el<3.0){
+      const a=el<1?el/1:Math.max(0,1-(el-2.2)/0.8);
+      ctx.save(); ctx.globalAlpha=Math.min(1,a); drawStreet(el); ctx.restore();
+    }
+    const pull=ease(clamp((el-2.2)/1.4,0,1));
+    ctx.save();
+    const zoom=1-pull*0.32;
+    ctx.translate(W/2,H/2); ctx.scale(zoom,zoom); ctx.translate(-W/2,-H/2);
+    for(let i=1;i<=4;i++){
+      const tu=Math.max(0,flyU-i*0.05), tp=bezier(P0,P1,P2,P3,ease(tu));
+      ctx.beginPath(); ctx.arc(tp.x,tp.y,3-i*0.5,0,Math.PI*2);
+      ctx.fillStyle=`rgba(216,184,115,${0.35-i*0.07})`; ctx.fill();
+    }
+    const appear=Math.min(1,el/0.5);
+    ctx.shadowColor='rgba(216,184,115,.9)'; ctx.shadowBlur=22;
+    starPath(ctx,p.x,p.y,15*appear,6.5*appear,t_global*1.2);
+    ctx.fillStyle='rgba(216,184,115,.95)'; ctx.fill(); ctx.shadowBlur=0;
+    ctx.restore();
+    if(el>=3.6&&state.stage!=='tree'){ state.stage='tree'; state.treeStart=t_global; showFinalNote(); }
+  }
+
+  /* ---------- 底部城市天际线 ---------- */
+  function drawSkyline(t){
+    const baseY=H*0.90, groundY=H*0.99;
+    ctx.save();
+    ctx.lineWidth=1.2; ctx.strokeStyle='rgba(244,247,255,.45)';
+    ctx.shadowColor='rgba(244,247,255,.3)'; ctx.shadowBlur=4;
+    const count=Math.max(6,Math.floor(W/120)), houseW=W/count;
+    for(let i=0;i<count;i++){
+      const x=i*houseW, h=28+((i*53)%52), y=baseY-h;
+      ctx.strokeRect(x+4,y,houseW-8,h);
+      ctx.beginPath(); ctx.moveTo(x+2,y); ctx.lineTo(x+houseW/2,y-14); ctx.lineTo(x+houseW-2,y); ctx.stroke();
+      const lit=Math.sin(t*1.1+i*1.7)>-0.3;
+      ctx.fillStyle=lit?'rgba(216,184,115,.6)':'rgba(244,247,255,.1)';
+      ctx.fillRect(x+houseW/2-5,y+8,10,10);
+      ctx.shadowBlur=0; ctx.strokeStyle='rgba(244,247,255,.22)';
+      ctx.strokeRect(x+houseW/2-5,y+8,10,10);
+      ctx.strokeStyle='rgba(244,247,255,.45)'; ctx.shadowBlur=4;
+    }
+    ctx.shadowBlur=0;
+    ctx.strokeStyle='rgba(244,247,255,.18)';
+    ctx.beginPath(); ctx.moveTo(0,groundY); ctx.lineTo(W,groundY); ctx.stroke();
+    ctx.restore();
+  }
+
+  /* ---------- 旋转圣诞树（线稿风格，对标参考图） ---------- */
+  function drawTree(t){
+    const ent=clamp((t-state.treeStart)/2.0,0,1);          // 入场 0→1
+    const scale=0.6+0.4*ent;
+    const cx=W/2, baseY=H*0.88, treeH=Math.min(H*0.62,W*0.72), topY=baseY-treeH;
+
+    ctx.save();
+    ctx.translate(cx,(topY+baseY)/2); ctx.scale(scale,scale); ctx.translate(-cx,-(topY+baseY)/2);
+    const sx=1-0.10*Math.abs(Math.sin(t*0.5));            // 模拟绕竖轴缓慢旋转
+    ctx.save(); ctx.translate(cx,0); ctx.scale(sx,1); ctx.translate(-cx,0);
+
+    const N=7;
+    ctx.lineCap='round';
+    // 层层下垂枝叶（发光白色线稿）
+    for(let i=0;i<N;i++){
+      const f=i/(N-1);
+      const yTier=topY+treeH*(0.04+f*0.9);
+      const halfW=treeH*0.34*(0.18+f*0.95), droop=halfW*0.16;
+      ctx.strokeStyle=`rgba(244,247,255,${0.5+0.4*(1-f)})`;
+      ctx.lineWidth=1.4; ctx.shadowColor='rgba(244,247,255,.55)'; ctx.shadowBlur=8;
+      ctx.beginPath();
+      ctx.moveTo(cx,yTier);
+      ctx.quadraticCurveTo(cx-halfW*0.4,yTier-halfW*0.05,cx-halfW,yTier+droop);
+      ctx.quadraticCurveTo(cx,yTier+halfW*0.22,cx+halfW,yTier+droop);
+      ctx.quadraticCurveTo(cx+halfW*0.4,yTier-halfW*0.05,cx,yTier);
+      ctx.stroke();
+      // 细密下垂的枝叶线条
+      ctx.shadowBlur=0; ctx.strokeStyle=`rgba(244,247,255,${0.10+0.16*(1-f)})`; ctx.lineWidth=1;
+      const needles=14+i*3;
+      for(let k=0;k<needles;k++){
+        const u=k/(needles-1), nx=cx-halfW*0.92+u*halfW*1.84;
+        const edgeY=yTier+droop-(halfW*0.22)*(1-Math.pow((nx-cx)/halfW,2));
+        const rnd=Math.abs(Math.sin(k*12.9898+i*78.233));
+        const len=(8+f*16)*(0.4+0.6*rnd);
+        ctx.beginPath(); ctx.moveTo(nx,edgeY); ctx.lineTo(nx,edgeY+len); ctx.stroke();
+      }
+    }
+    ctx.shadowBlur=0;
+    // 螺旋灯带（旋转的光点）
+    const turns=3.2, dots=130;
+    for(let i=0;i<dots;i++){
+      const h=i/dots, ang=h*turns*Math.PI*2+t*0.9;
+      const halfW=treeH*0.34*(0.18+h*0.95), r=halfW*0.78;
+      const px=cx+Math.cos(ang)*r, py=topY+treeH*(0.06+h*0.88);
+      const depth=(Math.cos(ang)+1)/2, tw=0.5+0.5*Math.sin(t*2+i*0.7);
+      const a=(0.22+0.72*depth)*(0.5+0.5*tw), gold=(i%5===0);
+      ctx.beginPath(); ctx.arc(px,py,1.3+depth*1.1,0,Math.PI*2);
+      ctx.fillStyle=gold?`rgba(216,184,115,${a})`:`rgba(244,247,255,${a})`;
+      if(depth>0.6){ctx.shadowColor=gold?'rgba(216,184,115,.8)':'rgba(244,247,255,.7)';ctx.shadowBlur=6;}
+      ctx.fill(); ctx.shadowBlur=0;
+    }
+    // 树干
+    ctx.strokeStyle='rgba(244,247,255,.5)'; ctx.lineWidth=1.4;
+    ctx.strokeRect(cx-9,baseY-6,18,16);
+    // 树顶星
+    ctx.save(); ctx.translate(cx,topY-14); ctx.rotate(t*0.3);
+    ctx.shadowColor='rgba(216,184,115,.95)'; ctx.shadowBlur=22;
+    starPath(ctx,0,0,15,6.4,0); ctx.fillStyle='rgba(216,184,115,.95)'; ctx.fill();
+    ctx.restore();
+    ctx.restore(); ctx.restore();
+
+    drawSkyline(t);
+  }
+
+  /* ---------- 主循环 ---------- */
+  function loop(now){
+    if(!running) return;
+    t_global=now/1000;
+    ctx.clearRect(0,0,W,H);
+    drawBackground(t_global);
+    drawFlakes(t_global);
+    if(state.stage==='ascend') drawAscend(now);
+    else if(state.stage==='tree'){
+      drawTree(t_global);
+      if(!state.transitioning && (t_global-state.treeStart)>4.6) beginTransition();
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  /* ---------- 交互 ---------- */
+  const envelope=$('introEnvelope'), cardStage=$('introCardStage'), card=$('introCard'),
+        cardHint=$('introCardHint'), wishEl=$('introWish'), countEl=$('introCount'), nextBtn=$('introNextBtn');
+
+  envelope.addEventListener('click', ()=>{
+    if(state.stage!=='envelope') return;
+    state.stage='opening'; envelope.classList.add('open');
+    cardHint.textContent='点击贺卡 · 翻开心愿';
+    setTimeout(()=>{
+      $('introEnvStage').classList.add('ix-hidden');
+      cardStage.classList.remove('ix-hidden');
+      requestAnimationFrame(()=>cardStage.classList.add('show'));
+      state.stage='cardFront';
+    },1200);
+  });
+  card.addEventListener('click', (e)=>{
+    if(state.stage==='cardFront'){
+      state.stage='cardOpen'; card.classList.add('flipped');
+      cardHint.textContent='写下愿望 · 再走向下一步';
+      setTimeout(()=>wishEl.focus(),700);
+    }
+  });
+  wishEl.addEventListener('input', ()=>{ countEl.textContent=wishEl.value.length; });
+  nextBtn.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    state.wish=wishEl.value.trim();
+    if(!state.wish){
+      nextBtn.classList.remove('shake'); void nextBtn.offsetWidth; nextBtn.classList.add('shake');
+      cardHint.textContent='先写下你的圣诞愿望吧'; return;
+    }
+    beginAscend();
+  });
+  function beginAscend(){ state.stage='ascend'; state.ascendStart=performance.now(); cardStage.classList.add('ix-hidden'); }
+  function showFinalNote(){
+    const note=$('introFinalNote');
+    if(state.wish) note.innerHTML=`<span class="gold">✦</span>　${state.wish}　<span class="gold">✦</span>`;
+    else note.textContent='愿你被这个世界温柔以待';
+    note.classList.add('show');
+  }
+  function beginTransition(){
+    state.transitioning=true;
+    overlay.classList.add('gone');
+    setTimeout(()=>{ running=false; overlay.style.display='none'; },1800);
+  }
 })();
 </script>
 </body>
